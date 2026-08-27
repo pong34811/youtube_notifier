@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Notifier - Status</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f5f5f5;
+            color: #333;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .header h1 { margin: 0; font-size: 28px; }
+        .header p { margin: 10px 0 0; opacity: 0.9; }
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .card h2 {
+            margin-top: 0;
+            color: #444;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .status.enabled { background: #d4edda; color: #155724; }
+        .status.disabled { background: #f8d7da; color: #721c24; }
+        .status.warning { background: #fff3cd; color: #856404; }
+        .btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn:hover { background: #5568d3; }
+        .btn-secondary { background: #6c757d; }
+        .btn-secondary:hover { background: #5a6268; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #f8f9fa; font-weight: 600; }
+        .empty { color: #999; font-style: italic; padding: 15px; text-align: center; }
+        .actions { margin-top: 15px; }
+        .actions .btn + .btn { margin-left: 10px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎥 YouTube Notifier</h1>
+        <p>Automated notifications from YouTube to Facebook</p>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2>Status</h2>
+            <p>
+                Monitor:
+                {% if settings.monitoring_enabled %}
+                    <span class="status enabled">Running</span>
+                {% else %}
+                    <span class="status disabled">Stopped</span>
+                {% endif %}
+            </p>
+            <p>Poll interval: <strong>{{ settings.youtube_poll_interval }}</strong> seconds</p>
+            <div class="actions">
+                <a href="/admin/" class="btn">Open Admin</a>
+                <a href="/admin/notifier_app/youtubechannel/" class="btn btn-secondary">Manage Channels</a>
+                <a href="/admin/notifier_app/postpreset/" class="btn btn-secondary">Manage Presets</a>
+                <a href="/admin/notifier_app/notificationlog/" class="btn btn-secondary">View Logs</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Active Channels ({{ channels.count }})</h2>
+            {% if channels %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Channel ID</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for channel in channels %}
+                            <tr>
+                                <td>{{ channel.name }}</td>
+                                <td><code>{{ channel.channel_id }}</code></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="empty">No active channels configured. Add some in the admin.</div>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h2>Recent Activity</h2>
+            {% if recent_logs %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>Title</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for log in recent_logs %}
+                            <tr>
+                                <td>{{ log.created_at|date:"Y-m-d H:i" }}</td>
+                                <td>{{ log.get_log_type_display }}</td>
+                                <td>
+                                    <span class="status {% if log.status == 'success' %}enabled{% elif log.status == 'failed' %}disabled{% else %}warning{% endif %}">
+                                        {{ log.get_status_display }}
+                                    </span>
+                                </td>
+                                <td>{{ log.title|truncatewords:8 }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="empty">No activity yet.</div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
