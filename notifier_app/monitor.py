@@ -12,7 +12,11 @@ from datetime import datetime
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 
-from .models import GlobalSettings, YouTubeChannel, PostPreset, NotificationLog, PostedContent
+from .models import GlobalSettings, YouTubeChannel, PostPreset, NotificationLog, PostedContent, ChannelCheckLog
+try:
+    from youtube_api.models import YouTubeAPIKey
+except ImportError:
+    YouTubeAPIKey = None
 
 logger = logging.getLogger(__name__)
 
@@ -28,6 +32,7 @@ class YouTubeMonitor:
         self._thread = None
         self._trigger_event = threading.Event()
         self._youtube = None
+        self._current_key = None
         self._last_check_times = {}  # channel_id -> last check datetime
 
     def reload_settings(self):
@@ -42,9 +47,41 @@ class YouTubeMonitor:
         settings = GlobalSettings.get_settings()
         if not settings.youtube_api_key:
             return None
-        if self._youtube is None:
+        if self._youtube is None or self._current_key != settings.youtube_api_key:
             self._youtube = build('youtube', 'v3', developerKey=settings.youtube_api_key)
+            self._current_key = settings.youtube_api_key
         return self._youtube
+
+    def _try_rotate_key(self, error):
+        """Try to rotate to next active API key when quota exceeded."""
+        if not YouTubeAPIKey:
+            return False
+
+        current_key = GlobalSettings.get_settings().youtube_api_key
+        try:
+            # Find next active key
+            next_key = YouTubeAPIKey.objects.filter(
+                is_use=True
+            ).exclude(key=current_key).order_by('created_at').first()
+
+            if next_key:
+                # Mark current key as inactive to prevent immediate re-use
+                YouTubeAPIKey.objects.filter(key=current_key).update(is_use=False)
+                # Activate next key
+                next_key.rotate_in()
+                GlobalSettings.get_settings().youtube_api_key = next_key.key
+                GlobalSettings.get_settings().save()
+                # Reset client to use new key
+                self._youtube = None
+                self._current_key = None
+                logger.info(f"Rotated API key from {current_key[:10]}... to {next_key.key[:10]}...")
+                return True
+            else:
+                logger.error(f"No more active API keys available for rotation")
+                return False
+        except Exception as e:
+            logger.error(f"Error rotating API key: {e}")
+            return False
 
     def start(self):
         """Start the monitoring thread."""
@@ -132,8 +169,14 @@ class YouTubeMonitor:
 
     def _check_channel(self, channel: YouTubeChannel, facebook_poster, discord_logger):
         """Check a single YouTube channel for new videos and live streams."""
+        start_time = datetime.now()
         youtube = self._get_youtube_client()
         if not youtube:
+            ChannelCheckLog.objects.create(
+                youtube_channel=channel,
+                status='failed',
+                error_message='YouTube API client not available'
+            )
             return
 
         # Get the channel's uploads playlist
@@ -143,8 +186,25 @@ class YouTubeMonitor:
                 id=channel.channel_id
             ).execute()
         except HttpError as e:
-            logger.error(f"YouTube API error for channel {channel.name}: {e}")
-            return
+            if e.resp.status == 429:
+                logger.warning(f"YouTube API quota exceeded for channel {channel.name}, trying to rotate key...")
+                if self._try_rotate_key(e):
+                    # Try again with new key
+                    try:
+                        youtube = self._get_youtube_client()
+                        channel_response = youtube.channels().list(
+                            part='contentDetails',
+                            id=channel.channel_id
+                        ).execute()
+                    except HttpError as e2:
+                        logger.error(f"YouTube API error after rotation for channel {channel.name}: {e2}")
+                        return
+                else:
+                    logger.error(f"No more API keys available for channel {channel.name}")
+                    return
+            else:
+                logger.error(f"YouTube API error for channel {channel.name}: {e}")
+                return
 
         if not channel_response.get('items'):
             logger.warning(f"No channel found with ID: {channel.channel_id}")
@@ -190,10 +250,19 @@ class YouTubeMonitor:
 
             self._handle_new_video(video_data, channel, facebook_poster, discord_logger)
 
+        # Count new videos found (only new videos since last_check)
+        videos_found = 0
+        for item in playlist_response.get('items', []):
+            snippet = item['snippet']
+            published_at = datetime.strptime(snippet['publishedAt'], '%Y-%m-%dT%H:%M:%SZ')
+            if published_at > last_check:
+                videos_found += 1
+
         # Update last check time
         self._last_check_times[channel.channel_id] = datetime.now()
 
         # Check for active live streams
+        live_found = 0
         try:
             search_response = youtube.search().list(
                 part='snippet',
@@ -202,12 +271,45 @@ class YouTubeMonitor:
                 type='video'
             ).execute()
         except HttpError as e:
-            logger.error(f"YouTube API error searching live streams: {e}")
-            return
+            if e.resp.status == 429:
+                logger.warning(f"YouTube API quota exceeded searching live streams, trying to rotate key...")
+                if self._try_rotate_key(e):
+                    try:
+                        youtube = self._get_youtube_client()
+                        search_response = youtube.search().list(
+                            part='snippet',
+                            channelId=channel.channel_id,
+                            eventType='live',
+                            type='video'
+                        ).execute()
+                    except HttpError as e2:
+                        logger.error(f"YouTube API error after rotation for live search: {e2}")
+                        ChannelCheckLog.objects.create(
+                            youtube_channel=channel,
+                            status='failed',
+                            videos_found=videos_found,
+                            live_streams_found=live_found,
+                            error_message=str(e2)
+                        )
+                        return
+                else:
+                    logger.error(f"No more API keys available for live stream search")
+                    return
+            else:
+                logger.error(f"YouTube API error searching live streams: {e}")
+                ChannelCheckLog.objects.create(
+                    youtube_channel=channel,
+                    status='failed',
+                    videos_found=videos_found,
+                    live_streams_found=live_found,
+                    error_message=str(e)
+                )
+                return
 
         for item in search_response.get('items', []):
             snippet = item['snippet']
             video_id = item['id']['videoId']
+            live_found += 1
             video_data = {
                 'id': video_id,
                 'title': snippet['title'],
@@ -220,6 +322,14 @@ class YouTubeMonitor:
             }
 
             self._handle_new_live_stream(video_data, channel, facebook_poster, discord_logger)
+
+        # Record check log
+        ChannelCheckLog.objects.create(
+            youtube_channel=channel,
+            status='success',
+            videos_found=videos_found,
+            live_streams_found=live_found,
+        )
 
     def _handle_new_video(self, video_data: dict, channel: YouTubeChannel, facebook_poster, discord_logger):
         """Handle a new video: check for duplicates, post to Facebook, log, notify Discord."""

@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  backend:
+    container_name: youtube-notifier-server
+    build: .
+    volumes:
+      - ./:/backend
+    ports:
+      - "8000:8000"
+    environment:
+      - ALLOWED_HOSTS=*
+      - LOG_LEVEL=DEBUG

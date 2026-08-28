@@ -7,7 +7,7 @@ from django.contrib import admin
 from django.urls import path
 from django.shortcuts import redirect
 from django.utils.html import format_html
-from .models import GlobalSettings, YouTubeChannel, PostPreset, NotificationLog, PostedContent
+from .models import GlobalSettings, YouTubeChannel, PostPreset, NotificationLog, PostedContent, ChannelCheckLog
 from .monitor_runner import get_monitor, start_monitor_thread, stop_monitor_thread
 
 
@@ -109,6 +109,21 @@ class PostedContentAdmin(admin.ModelAdmin):
     date_hierarchy = 'posted_at'
 
     def has_add_permission(self, request):
+        return False
+
+
+@admin.register(ChannelCheckLog)
+class ChannelCheckLogAdmin(admin.ModelAdmin):
+    list_display = ('check_time', 'youtube_channel', 'status', 'videos_found', 'live_streams_found')
+    list_filter = ('status', 'check_time', 'youtube_channel')
+    search_fields = ('youtube_channel__name',)
+    readonly_fields = ('check_time', 'status', 'videos_found', 'live_streams_found', 'error_message')
+    date_hierarchy = 'check_time'
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
         return False
 
 

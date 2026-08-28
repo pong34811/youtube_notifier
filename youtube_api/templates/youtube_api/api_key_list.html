@@ -1,0 +1,48 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block content %}
+<div id="content-main">
+    <h1>YouTube API Keys Management</h1>
+    <p>Total keys: {{ total_keys }} | Active: {{ active_keys }}</p>
+
+    <a href="{% url 'youtube_api:add' %}" class="addlink">+ Add New API Key</a>
+
+    <table id="result_list">
+        <thead>
+            <tr>
+                <th>Status</th>
+                <th>Key</th>
+                <th>Name</th>
+                <th>Daily Quota</th>
+                <th>Used Today</th>
+                <th>Last Used</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for key in api_keys %}
+            <tr>
+                <td>{% if key.is_use %}✓ Active{% else %}✗ Inactive{% endif %}</td>
+                <td>{{ key.key|truncatechars:30 }}</td>
+                <td>{{ key.name|default:"—" }}</td>
+                <td>{{ key.daily_quota }}</td>
+                <td>{{ key.quota_used_today }}</td>
+                <td>{{ key.last_used_at|date:"Y-m-d H:i" }}</td>
+                <td>
+                    <a href="{% url 'youtube_api:edit' key.pk %}">Edit</a> |
+                    <a href="{% url 'youtube_api:rotate' key.pk %}">
+                        {% if key.is_use %}停用{% else %}启用{% endif %}
+                    </a> |
+                    <a href="{% url 'youtube_api:delete' key.pk %}">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7">No API keys found. <a href="{% url 'youtube_api:add' %}">Add your first key</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

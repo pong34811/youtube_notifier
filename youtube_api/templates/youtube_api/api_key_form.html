@@ -1,0 +1,36 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block content %}
+<div id="content-main">
+    <h1>{% if form.instance.pk %}Edit{% else %}Add{% endif %} YouTube API Key</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <table class="form">
+            <tr>
+                <td><label for="id_key">API Key:</label></td>
+                <td>{{ form.key }}</td>
+            </tr>
+            <tr>
+                <td><label for="id_name">Name (optional):</label></td>
+                <td>{{ form.name }}</td>
+            </tr>
+            <tr>
+                <td><label for="id_daily_quota">Daily Quota:</label></td>
+                <td>{{ form.daily_quota }}</td>
+            </tr>
+            <tr>
+                <td><label for="id_is_use">Active:</label></td>
+                <td>{{ form.is_use }}</td>
+            </tr>
+        </table>
+
+        <p class="submit">
+            <input type="submit" value="Save">
+        </p>
+    </form>
+
+    <a href="{% url 'youtube_api:list' %}">Back to list</a>
+</div>
+{% endblock %}

@@ -196,6 +196,36 @@ class NotificationLog(models.Model):
         return f"[{self.created_at.strftime('%Y-%m-%d %H:%M')}] {self.log_type}: {self.title[:50]}"
 
 
+class ChannelCheckLog(models.Model):
+    """
+    Logs each monitoring cycle per channel — proves the system checked on schedule.
+    """
+    STATUS_CHOICES = [
+        ('success', 'Success'),
+        ('failed', 'Failed'),
+        ('skipped', 'Skipped'),
+    ]
+
+    youtube_channel = models.ForeignKey(
+        YouTubeChannel,
+        on_delete=models.CASCADE,
+        related_name='check_logs'
+    )
+    check_time = models.DateTimeField(auto_now_add=True, db_index=True)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='success')
+    videos_found = models.IntegerField(default=0)
+    live_streams_found = models.IntegerField(default=0)
+    error_message = models.TextField(blank=True, help_text="Optional error details")
+
+    class Meta:
+        ordering = ['-check_time']
+        verbose_name = "Channel Check Log"
+        verbose_name_plural = "Channel Check Logs"
+
+    def __str__(self):
+        return f"[{self.check_time.strftime('%Y-%m-%d %H:%M')}] {self.youtube_channel.name} — {self.status}"
+
+
 class PostedContent(models.Model):
     """
     Tracks content that has already been posted to Facebook.
