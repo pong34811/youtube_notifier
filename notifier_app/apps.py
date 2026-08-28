@@ -2,23 +2,33 @@ from django.apps import AppConfig
 
 
 class NotifierAppConfig(AppConfig):
-    default_auto_field = 'django.db.models.BigAutoField'
-    name = 'notifier_app'
-
     def ready(self):
         """
         Start the YouTube monitor in a background thread when Django starts.
         """
         import os
+        import sys
         from django.conf import settings
-        # Avoid running twice in runserver (which calls ready twice)
-        if os.environ.get('RUN_MAIN') != 'true' and not settings.DEBUG:
+
+        # Skip starting the monitor for management commands that don't need it
+        management_commands = {
+            'migrate', 'makemigrations', 'collectstatic', 'createsuperuser',
+            'shell', 'dbshell', 'dumpdata', 'loaddata', 'flush', 'test',
+        }
+        if len(sys.argv) > 1 and sys.argv[1] in management_commands:
             return
 
-        # Only run if not in management commands like migrate, makemigrations
-        import sys
-        if len(sys.argv) > 1 and sys.argv[1] in ['migrate', 'makemigrations', 'collectstatic', 'createsuperuser', 'shell']:
+        # Avoid running the monitor twice when using runserver with auto-reloader
+        # (runserver spawns a parent reloader process + child worker process;
+        # we only want the monitor in the child worker.)
+        if 'runserver' in sys.argv and os.environ.get('RUN_MAIN') != 'true':
             return
 
         from .monitor_runner import start_monitor_thread
-        start_monitor_thread()
+        from .models import GlobalSettings
+        settings_obj = GlobalSettings.get_settings()
+        if settings_obj.monitoring_enabled:
+            start_monitor_thread()
+
+    default_auto_field = 'django.db.models.BigAutoField'
+    name = 'notifier_app'

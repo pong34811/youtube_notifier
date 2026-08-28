@@ -1,0 +1,461 @@
+[
+{
+  "model": "notifier_app.globalsettings",
+  "pk": 1,
+  "fields": {
+    "youtube_api_key": "AIzaSyDu88QvWvBAmdLt5zCVum2WAQuhJNawibU",
+    "youtube_poll_interval": 300,
+    "facebook_page_id": "61574015827765",
+    "facebook_access_token": "EAAPYfLgqhysBSU1ZADDKQXCAxOkVzyGOBmdARa8B3kBhu63mdj3uURtZBjQu8AvURtBIfkNzZBrWF6NTxkhZBgDnJRinmFNESRT6ZC92MYvuir7oL0AnKx6mXwKAusAvKtUcBo9NNqlZCHfWU99DVKs4zZAwt7NY8vsQ4Gdrfq6EZBYvxOyOeO9PX4buTZAnGbctES15PMFLC5nV0vuoI3CyfxHzCLZCInZC0Mz8NZAC4AZDZD",
+    "facebook_api_version": "v26.0",
+    "discord_webhook_url": "https://discord.com/api/webhooks/1542420828430409799/klvs3EngRyUK5hWdwiWDDsLvHKINxISFPVgqy4I_9qA3ss5g3CFmToeQs9HXdYwWdFze",
+    "discord_username": "Facebook Post Notifier",
+    "discord_avatar_url": "",
+    "monitoring_enabled": true
+  }
+},
+{
+  "model": "notifier_app.youtubechannel",
+  "pk": 1,
+  "fields": {
+    "name": "Aomi-mama【DL】",
+    "channel_id": "UCRT33iJwDqTPcslrl8vY8kA",
+    "active": true,
+    "created_at": "2026-08-28T10:46:04.387Z"
+  }
+},
+{
+  "model": "notifier_app.youtubechannel",
+  "pk": 2,
+  "fields": {
+    "name": "Laffey Nilvalen【DL】",
+    "channel_id": "UCzgdmnbc9hpDd699sLvTAlQ",
+    "active": true,
+    "created_at": "2026-08-28T10:46:04.707Z"
+  }
+},
+{
+  "model": "notifier_app.youtubechannel",
+  "pk": 3,
+  "fields": {
+    "name": "Hoshi_1489【DL】",
+    "channel_id": "UCLsSGTcqAZSG0V8zuz_TKgg",
+    "active": true,
+    "created_at": "2026-08-28T10:46:04.970Z"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 45,
+  "fields": {
+    "name": "Can add log entry",
+    "content_type": 12,
+    "codename": "add_logentry"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 46,
+  "fields": {
+    "name": "Can change log entry",
+    "content_type": 12,
+    "codename": "change_logentry"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 47,
+  "fields": {
+    "name": "Can delete log entry",
+    "content_type": 12,
+    "codename": "delete_logentry"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 48,
+  "fields": {
+    "name": "Can view log entry",
+    "content_type": 12,
+    "codename": "view_logentry"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 49,
+  "fields": {
+    "name": "Can add permission",
+    "content_type": 14,
+    "codename": "add_permission"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 50,
+  "fields": {
+    "name": "Can change permission",
+    "content_type": 14,
+    "codename": "change_permission"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 51,
+  "fields": {
+    "name": "Can delete permission",
+    "content_type": 14,
+    "codename": "delete_permission"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 52,
+  "fields": {
+    "name": "Can view permission",
+    "content_type": 14,
+    "codename": "view_permission"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 53,
+  "fields": {
+    "name": "Can add group",
+    "content_type": 13,
+    "codename": "add_group"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 54,
+  "fields": {
+    "name": "Can change group",
+    "content_type": 13,
+    "codename": "change_group"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 55,
+  "fields": {
+    "name": "Can delete group",
+    "content_type": 13,
+    "codename": "delete_group"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 56,
+  "fields": {
+    "name": "Can view group",
+    "content_type": 13,
+    "codename": "view_group"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 57,
+  "fields": {
+    "name": "Can add user",
+    "content_type": 15,
+    "codename": "add_user"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 58,
+  "fields": {
+    "name": "Can change user",
+    "content_type": 15,
+    "codename": "change_user"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 59,
+  "fields": {
+    "name": "Can delete user",
+    "content_type": 15,
+    "codename": "delete_user"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 60,
+  "fields": {
+    "name": "Can view user",
+    "content_type": 15,
+    "codename": "view_user"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 61,
+  "fields": {
+    "name": "Can add content type",
+    "content_type": 16,
+    "codename": "add_contenttype"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 62,
+  "fields": {
+    "name": "Can change content type",
+    "content_type": 16,
+    "codename": "change_contenttype"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 63,
+  "fields": {
+    "name": "Can delete content type",
+    "content_type": 16,
+    "codename": "delete_contenttype"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 64,
+  "fields": {
+    "name": "Can view content type",
+    "content_type": 16,
+    "codename": "view_contenttype"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 65,
+  "fields": {
+    "name": "Can add session",
+    "content_type": 17,
+    "codename": "add_session"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 66,
+  "fields": {
+    "name": "Can change session",
+    "content_type": 17,
+    "codename": "change_session"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 67,
+  "fields": {
+    "name": "Can delete session",
+    "content_type": 17,
+    "codename": "delete_session"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 68,
+  "fields": {
+    "name": "Can view session",
+    "content_type": 17,
+    "codename": "view_session"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 69,
+  "fields": {
+    "name": "Can add Global Settings",
+    "content_type": 18,
+    "codename": "add_globalsettings"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 70,
+  "fields": {
+    "name": "Can change Global Settings",
+    "content_type": 18,
+    "codename": "change_globalsettings"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 71,
+  "fields": {
+    "name": "Can delete Global Settings",
+    "content_type": 18,
+    "codename": "delete_globalsettings"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 72,
+  "fields": {
+    "name": "Can view Global Settings",
+    "content_type": 18,
+    "codename": "view_globalsettings"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 73,
+  "fields": {
+    "name": "Can add YouTube Channel",
+    "content_type": 22,
+    "codename": "add_youtubechannel"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 74,
+  "fields": {
+    "name": "Can change YouTube Channel",
+    "content_type": 22,
+    "codename": "change_youtubechannel"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 75,
+  "fields": {
+    "name": "Can delete YouTube Channel",
+    "content_type": 22,
+    "codename": "delete_youtubechannel"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 76,
+  "fields": {
+    "name": "Can view YouTube Channel",
+    "content_type": 22,
+    "codename": "view_youtubechannel"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 77,
+  "fields": {
+    "name": "Can add Post Preset",
+    "content_type": 21,
+    "codename": "add_postpreset"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 78,
+  "fields": {
+    "name": "Can change Post Preset",
+    "content_type": 21,
+    "codename": "change_postpreset"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 79,
+  "fields": {
+    "name": "Can delete Post Preset",
+    "content_type": 21,
+    "codename": "delete_postpreset"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 80,
+  "fields": {
+    "name": "Can view Post Preset",
+    "content_type": 21,
+    "codename": "view_postpreset"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 81,
+  "fields": {
+    "name": "Can add Notification Log",
+    "content_type": 19,
+    "codename": "add_notificationlog"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 82,
+  "fields": {
+    "name": "Can change Notification Log",
+    "content_type": 19,
+    "codename": "change_notificationlog"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 83,
+  "fields": {
+    "name": "Can delete Notification Log",
+    "content_type": 19,
+    "codename": "delete_notificationlog"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 84,
+  "fields": {
+    "name": "Can view Notification Log",
+    "content_type": 19,
+    "codename": "view_notificationlog"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 85,
+  "fields": {
+    "name": "Can add Posted Content",
+    "content_type": 20,
+    "codename": "add_postedcontent"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 86,
+  "fields": {
+    "name": "Can change Posted Content",
+    "content_type": 20,
+    "codename": "change_postedcontent"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 87,
+  "fields": {
+    "name": "Can delete Posted Content",
+    "content_type": 20,
+    "codename": "delete_postedcontent"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 88,
+  "fields": {
+    "name": "Can view Posted Content",
+    "content_type": 20,
+    "codename": "view_postedcontent"
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$HXlnYrJ4bI83hqreiHIz2Q$i+qXglna1JLAhTm253AiTURjDmgIZ+FNa5FI+uB1hMM=",
+    "last_login": "2026-08-28T10:44:31.829Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "admin@example.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-08-28T10:43:27.835Z",
+    "groups": [],
+    "user_permissions": []
+  }
+}
+]

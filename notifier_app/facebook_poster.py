@@ -26,7 +26,11 @@ class FacebookPoster:
             return False
 
         if image_url:
-            return self._post_with_image(message, image_url)
+            success = self._post_with_image(message, image_url)
+            if success:
+                return True
+            # Fallback to text-only if image posting fails
+            logger.warning("Image post failed, falling back to text-only post")
         return self._post_text_only(message)
 
     def _post_text_only(self, message: str) -> bool:
@@ -52,19 +56,47 @@ class FacebookPoster:
             logger.error(f"Error posting to Facebook: {e}")
             return False
 
+    def _download_image(self, image_url: str) -> bytes | None:
+        """Download image from URL and return bytes."""
+        try:
+            response = requests.get(image_url, timeout=15)
+            response.raise_for_status()
+            content_type = response.headers.get('Content-Type', '')
+            if 'image' not in content_type and len(response.content) < 1000:
+                logger.error(f"Downloaded content is not an image: {content_type}")
+                return None
+            return response.content
+        except requests.exceptions.RequestException as e:
+            logger.error(f"Error downloading image from {image_url}: {e}")
+            return None
+
     def _post_with_image(self, message: str, image_url: str) -> bool:
-        """Post with image to Facebook by uploading photo with message."""
+        """Post with image to Facebook by downloading then uploading the photo."""
+        # Step 1: Download image from source
+        image_data = self._download_image(image_url)
+        if not image_data:
+            logger.warning(f"Failed to download image from {image_url}")
+            return False
+
+        # Step 2: Upload to Facebook using multipart form
         url = f"{self.base_url}/{self.page_id}/photos"
+        files = {
+            'source': ('thumbnail.jpg', image_data, 'image/jpeg')
+        }
         payload = {
-            'url': image_url,
             'message': message,
             'access_token': self.access_token
         }
 
         try:
-            response = requests.post(url, data=payload, timeout=30)
-            response.raise_for_status()
+            response = requests.post(url, data=payload, files=files, timeout=30)
             result = response.json()
+
+            if response.status_code != 200:
+                error_msg = result.get('error', {}).get('message', 'Unknown error')
+                logger.error(f"Facebook image post failed ({response.status_code}): {error_msg}")
+                return False
+
             if 'post_id' in result:
                 self.last_post_id = result['post_id']
                 logger.info(f"Posted to Facebook with image: {result['post_id']}")
