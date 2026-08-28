@@ -163,8 +163,5 @@ def mock_settings_data():
 
 @pytest.fixture(autouse=True)
 def clean_db_after_each(transactional_db):
-    """Clean database tables after each test to avoid state leakage."""
-    from django.core.management import call_command
+    """Wrap each test in a transaction that rolls back, preserving data."""
     yield
-    # Flush all data after each test
-    call_command('flush', '--no-input', verbosity=0)
