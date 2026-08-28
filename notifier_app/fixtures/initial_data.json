@@ -6,7 +6,7 @@
     "youtube_api_key": "AIzaSyDu88QvWvBAmdLt5zCVum2WAQuhJNawibU",
     "youtube_poll_interval": 300,
     "facebook_page_id": "61574015827765",
-    "facebook_access_token": "EAAPYfLgqhysBSU1ZADDKQXCAxOkVzyGOBmdARa8B3kBhu63mdj3uURtZBjQu8AvURtBIfkNzZBrWF6NTxkhZBgDnJRinmFNESRT6ZC92MYvuir7oL0AnKx6mXwKAusAvKtUcBo9NNqlZCHfWU99DVKs4zZAwt7NY8vsQ4Gdrfq6EZBYvxOyOeO9PX4buTZAnGbctES15PMFLC5nV0vuoI3CyfxHzCLZCInZC0Mz8NZAC4AZDZD",
+    "facebook_access_token": "EAAPYfLgqhysBSVMxB7ZBZCIAmZACLuBqzFwkYyX7n7RWmbyf1pCKyTznYbqDzZBEZC5ts2h9bPKqMjoRcjFkmyMgnZB2UbNX3w7Yu5TexhhCQ7SNZAAUbOl6J619N6OYsYT9Msiw6Sangwca4IS4yZCihXN7tYGq3Px8MxdFTcQCmbmzOLMdHBYoiMZCZA77MzLCshotMZBvyabWWUsatXENmcTLwtIHtKZAIBOnaIaZBxz7Y",
     "facebook_api_version": "v26.0",
     "discord_webhook_url": "https://discord.com/api/webhooks/1542420828430409799/klvs3EngRyUK5hWdwiWDDsLvHKINxISFPVgqy4I_9qA3ss5g3CFmToeQs9HXdYwWdFze",
     "discord_username": "Facebook Post Notifier",
@@ -18,30 +18,94 @@
   "model": "notifier_app.youtubechannel",
   "pk": 1,
   "fields": {
-    "name": "Aomi-mama【DL】",
+    "name": "Aomi-mama",
     "channel_id": "UCRT33iJwDqTPcslrl8vY8kA",
     "active": true,
-    "created_at": "2026-08-28T10:46:04.387Z"
+    "created_at": "2026-08-28T11:10:12.444Z"
   }
 },
 {
   "model": "notifier_app.youtubechannel",
   "pk": 2,
   "fields": {
-    "name": "Laffey Nilvalen【DL】",
+    "name": "Laffey Nilvalen",
     "channel_id": "UCzgdmnbc9hpDd699sLvTAlQ",
     "active": true,
-    "created_at": "2026-08-28T10:46:04.707Z"
+    "created_at": "2026-08-28T11:22:16.589Z"
   }
 },
 {
   "model": "notifier_app.youtubechannel",
   "pk": 3,
   "fields": {
-    "name": "Hoshi_1489【DL】",
+    "name": "Hoshi_1489",
     "channel_id": "UCLsSGTcqAZSG0V8zuz_TKgg",
     "active": true,
-    "created_at": "2026-08-28T10:46:04.970Z"
+    "created_at": "2026-08-28T11:22:16.597Z"
+  }
+},
+{
+  "model": "notifier_app.postpreset",
+  "pk": 1,
+  "fields": {
+    "name": "Video Notification",
+    "event_type": "video",
+    "template": "🎬 New Video!\n\n{title}\n\n{url}\n\nChannel: {channel}",
+    "is_active": true,
+    "created_at": "2026-08-28T11:10:12.449Z",
+    "updated_at": "2026-08-28T11:15:03.341Z"
+  }
+},
+{
+  "model": "notifier_app.notificationlog",
+  "pk": 1,
+  "fields": {
+    "log_type": "video",
+    "status": "failed",
+    "title": "【LIVE】strinova - 003 #aomimama",
+    "message": "🎬 New Video!\n\n【LIVE】strinova - 003 #aomimama\n\nhttps://www.youtube.com/watch?v=cs1WXRu4pug\n\nChannel: Aomi-mama",
+    "youtube_channel": 1,
+    "created_at": "2026-08-28T11:10:14.757Z",
+    "discord_sent": true
+  }
+},
+{
+  "model": "notifier_app.notificationlog",
+  "pk": 2,
+  "fields": {
+    "log_type": "video",
+    "status": "failed",
+    "title": "【LIVE】strinova - 003 #aomimama",
+    "message": "🎬 New Video!\n\n【LIVE】strinova - 003 #aomimama\n\nhttps://www.youtube.com/watch?v=cs1WXRu4pug\n\nChannel: Aomi-mama",
+    "youtube_channel": 1,
+    "created_at": "2026-08-28T11:13:03.883Z",
+    "discord_sent": true
+  }
+},
+{
+  "model": "notifier_app.notificationlog",
+  "pk": 3,
+  "fields": {
+    "log_type": "video",
+    "status": "success",
+    "title": "strinova - 003 aomimama",
+    "message": "🎬 New Video!\n\nstrinova - 003 aomimama\n\nhttps://www.youtube.com/watch?v=cs1WXRu4pug\n\nChannel: Aomi-mama",
+    "youtube_channel": 1,
+    "created_at": "2026-08-28T11:15:08.717Z",
+    "discord_sent": true
+  }
+},
+{
+  "model": "notifier_app.postedcontent",
+  "pk": 1,
+  "fields": {
+    "content_type": "video",
+    "youtube_id": "cs1WXRu4pug",
+    "title": "strinova - 003 aomimama",
+    "url": "https://www.youtube.com/watch?v=cs1WXRu4pug",
+    "channel": 1,
+    "facebook_post_id": "559266107277550_122204740256800527",
+    "posted_at": "2026-08-28T11:15:08.712Z"
   }
 },
 {
@@ -444,8 +508,8 @@
   "model": "auth.user",
   "pk": 1,
   "fields": {
-    "password": "pbkdf2_sha256$1500000$HXlnYrJ4bI83hqreiHIz2Q$i+qXglna1JLAhTm253AiTURjDmgIZ+FNa5FI+uB1hMM=",
-    "last_login": "2026-08-28T10:44:31.829Z",
+    "password": "pbkdf2_sha256$1500000$rJ3weR8svYyKAz47bBRJxE$U3YnnmiR/qyjRZp9FwUfjn2VcOIOv0cFIQqA9uFAAqY=",
+    "last_login": "2026-08-28T11:23:15.716Z",
     "is_superuser": true,
     "username": "admin",
     "first_name": "",
@@ -453,7 +517,7 @@
     "email": "admin@example.com",
     "is_staff": true,
     "is_active": true,
-    "date_joined": "2026-08-28T10:43:27.835Z",
+    "date_joined": "2026-08-28T11:22:15.768Z",
     "groups": [],
     "user_permissions": []
   }
