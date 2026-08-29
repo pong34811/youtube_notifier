@@ -1,0 +1,21 @@
+C:\Users\warit\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\backends\utils.py:98: RuntimeWarning: Accessing the database during app initialization is discouraged. To fix this warning, avoid executing queries in AppConfig.ready() or when your app modules are imported.
+  warnings.warn(self.APPS_NOT_READY_WARNING_MSG, category=RuntimeWarning)
+Watching for file changes with StatReloader
+YouTube API key not configured. Waiting...
+YouTube API key not configured. Waiting...
+YouTube API key not configured. Waiting...
+YouTube API key not configured. Waiting...
+FB error (400): Error validating access token: Session has expired on Friday, 28-Aug-26 06:00:00 PDT. The current time is Saturday, 29-Aug-26 08:35:44 PDT.
+Image post failed, falling back to text-only post
+Error posting to Facebook: 400 Client Error: Bad Request for url: https://graph.facebook.com/v26.0/61574015827765/feed
+No active live stream preset found. Skipping post.
+FB error (400): Error validating access token: Session has expired on Friday, 28-Aug-26 06:00:00 PDT. The current time is Saturday, 29-Aug-26 08:35:53 PDT.
+Image post failed, falling back to text-only post
+Error posting to Facebook: 400 Client Error: Bad Request for url: https://graph.facebook.com/v26.0/61574015827765/feed
+/admin/js/theme.js HTTP/1.1" 200 1653
+[29/Aug/2026 22:33:38] "GET /static/admin/js/nav_sidebar.js HTTP/1.1" 200 3063
+YouTube API key not configured. Waiting...
+[29/Aug/2026 22:35:29] "GET / HTTP/1.1" 200 5575
+FB error (400): Error validating access token: Session has expired on Friday, 28-Aug-26 06:00:00 PDT. The current time is Saturday, 29-Aug-26 08:35:54 PDT.
+Image post failed, falling back to text-only post
+Error posting to Facebook: 400 Client Error: Bad Request for url: https://graph.facebook.com/v26.0/61574015827765/feed

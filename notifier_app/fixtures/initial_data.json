@@ -1,12 +1,108 @@
 [
 {
+  "model": "admin.logentry",
+  "pk": 21,
+  "fields": {
+    "action_time": "2026-08-29T15:41:52.805Z",
+    "user": 2,
+    "content_type": 1625,
+    "object_id": "8",
+    "object_repr": "✓ AIzaSyBAY_Z8Oeksd8HY9V3gNJPrLQ39wza_MTc",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 22,
+  "fields": {
+    "action_time": "2026-08-29T15:42:45.376Z",
+    "user": 2,
+    "content_type": 1625,
+    "object_id": "9",
+    "object_repr": "✓ AIzaSyDs6X_es0XIsxvD8hRl-WKXVbOyERc9XuI",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 23,
+  "fields": {
+    "action_time": "2026-08-29T15:45:03.797Z",
+    "user": 2,
+    "content_type": 1625,
+    "object_id": "10",
+    "object_repr": "✓ AIzaSyCxc3tHMJAkrJJ1KL9beLdYPK3EdG5JMO0",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 24,
+  "fields": {
+    "action_time": "2026-08-29T15:45:07.784Z",
+    "user": 2,
+    "content_type": 1625,
+    "object_id": "10",
+    "object_repr": "✗ AIzaSyCxc3tHMJAkrJJ1KL9beLdYPK3EdG5JMO0",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is use\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 25,
+  "fields": {
+    "action_time": "2026-08-29T15:45:07.785Z",
+    "user": 2,
+    "content_type": 1625,
+    "object_id": "9",
+    "object_repr": "✗ AIzaSyDs6X_es0XIsxvD8hRl-WKXVbOyERc9XuI",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is use\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 26,
+  "fields": {
+    "action_time": "2026-08-29T15:47:42.001Z",
+    "user": 2,
+    "content_type": 1619,
+    "object_id": "1",
+    "object_repr": "Global Settings",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Youtube poll interval\", \"Facebook page id\", \"Facebook access token\"]}}]"
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$kuUr9SXAJJpBLeiv2AQXia$J6UB+WXOc+reXvD4FGevoCj5Fc5HHIt2QewJ1FwH2yg=",
+    "last_login": "2026-08-29T15:41:06.089Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "admin@example.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-08-29T15:35:22.842Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
   "model": "notifier_app.globalsettings",
   "pk": 1,
   "fields": {
     "youtube_api_key": "AIzaSyDu88QvWvBAmdLt5zCVum2WAQuhJNawibU",
-    "youtube_poll_interval": 300,
-    "facebook_page_id": "61574015827765",
-    "facebook_access_token": "EAAPYfLgqhysBSVMxB7ZBZCIAmZACLuBqzFwkYyX7n7RWmbyf1pCKyTznYbqDzZBEZC5ts2h9bPKqMjoRcjFkmyMgnZB2UbNX3w7Yu5TexhhCQ7SNZAAUbOl6J619N6OYsYT9Msiw6Sangwca4IS4yZCihXN7tYGq3Px8MxdFTcQCmbmzOLMdHBYoiMZCZA77MzLCshotMZBvyabWWUsatXENmcTLwtIHtKZAIBOnaIaZBxz7Y",
+    "youtube_poll_interval": 18000,
+    "facebook_page_id": "559266107277550",
+    "facebook_access_token": "EAAPYfLgqhysBSfMdsZCS39PxJ9SSDM7OXmzfL9fBXJBCZBS2CzdTusCcmZATN1YpH0lSL3sMXKzyuWSZABb7VYJNPbyofhtm8BHM50U1aEIa5aTzIW6rnWZAdZAjAZANR11jMGgnlpHfUck4I5IkCXXNlxKgrPB3GFybNcZAnIhuVNpWsV1QVvtD3B2Et4O8emnfpFX0sH7secxsrdYZCyoFw04AIh7sW6rwXWlDr3pLg",
     "facebook_api_version": "v26.0",
     "discord_webhook_url": "https://discord.com/api/webhooks/1542420828430409799/klvs3EngRyUK5hWdwiWDDsLvHKINxISFPVgqy4I_9qA3ss5g3CFmToeQs9HXdYwWdFze",
     "discord_username": "Facebook Post Notifier",
@@ -16,510 +112,475 @@
 },
 {
   "model": "notifier_app.youtubechannel",
-  "pk": 1,
+  "pk": 4,
   "fields": {
     "name": "Aomi-mama",
     "channel_id": "UCRT33iJwDqTPcslrl8vY8kA",
     "active": true,
-    "created_at": "2026-08-28T11:10:12.444Z"
+    "last_check_time": "2026-08-29T15:46:12.839Z",
+    "created_at": "2026-08-29T15:35:13.560Z"
   }
 },
 {
   "model": "notifier_app.youtubechannel",
-  "pk": 2,
+  "pk": 5,
   "fields": {
     "name": "Laffey Nilvalen",
     "channel_id": "UCzgdmnbc9hpDd699sLvTAlQ",
     "active": true,
-    "created_at": "2026-08-28T11:22:16.589Z"
+    "last_check_time": "2026-08-29T15:46:24.046Z",
+    "created_at": "2026-08-29T15:35:13.566Z"
   }
 },
 {
   "model": "notifier_app.youtubechannel",
-  "pk": 3,
+  "pk": 6,
   "fields": {
     "name": "Hoshi_1489",
     "channel_id": "UCLsSGTcqAZSG0V8zuz_TKgg",
     "active": true,
-    "created_at": "2026-08-28T11:22:16.597Z"
+    "last_check_time": "2026-08-29T15:46:18.430Z",
+    "created_at": "2026-08-29T15:35:13.572Z"
   }
 },
 {
   "model": "notifier_app.postpreset",
-  "pk": 1,
+  "pk": 2,
   "fields": {
     "name": "Video Notification",
     "event_type": "video",
-    "template": "🎬 New Video!\n\n{title}\n\n{url}\n\nChannel: {channel}",
+    "template": "\n\n{title}\n\n{url}\n\nChannel: {channel}",
     "is_active": true,
-    "created_at": "2026-08-28T11:10:12.449Z",
-    "updated_at": "2026-08-28T11:15:03.341Z"
+    "created_at": "2026-08-29T15:35:13.579Z",
+    "updated_at": "2026-08-29T15:35:13.579Z"
   }
 },
 {
   "model": "notifier_app.notificationlog",
-  "pk": 1,
+  "pk": 31,
   "fields": {
     "log_type": "video",
     "status": "failed",
-    "title": "【LIVE】strinova - 003 #aomimama",
-    "message": "🎬 New Video!\n\n【LIVE】strinova - 003 #aomimama\n\nhttps://www.youtube.com/watch?v=cs1WXRu4pug\n\nChannel: Aomi-mama",
-    "youtube_channel": 1,
-    "created_at": "2026-08-28T11:10:14.757Z",
+    "title": "【LIVE】The Evil Within 2",
+    "message": "\n\n【LIVE】The Evil Within 2\n\nhttps://www.youtube.com/watch?v=FKsA_hFkSyI\n\nChannel: Aomi-mama【DL】",
+    "youtube_channel": 4,
+    "created_at": "2026-08-29T15:35:28.441Z",
     "discord_sent": true
   }
 },
 {
   "model": "notifier_app.notificationlog",
-  "pk": 2,
+  "pk": 32,
   "fields": {
-    "log_type": "video",
-    "status": "failed",
-    "title": "【LIVE】strinova - 003 #aomimama",
-    "message": "🎬 New Video!\n\n【LIVE】strinova - 003 #aomimama\n\nhttps://www.youtube.com/watch?v=cs1WXRu4pug\n\nChannel: Aomi-mama",
-    "youtube_channel": 1,
-    "created_at": "2026-08-28T11:13:03.883Z",
+    "log_type": "live",
+    "status": "skipped",
+    "title": "【LIVE】The Evil Within 2",
+    "message": "No active live stream preset configured.",
+    "youtube_channel": 4,
+    "created_at": "2026-08-29T15:35:29.276Z",
     "discord_sent": true
   }
 },
 {
   "model": "notifier_app.notificationlog",
-  "pk": 3,
+  "pk": 33,
   "fields": {
     "log_type": "video",
+    "status": "failed",
+    "title": "กะมาแค่ชั่วโมงเดียวแต่ลากไปสาม!",
+    "message": "\n\nกะมาแค่ชั่วโมงเดียวแต่ลากไปสาม!\n\nhttps://www.youtube.com/watch?v=vClYDzeYCcY\n\nChannel: Hoshi_1489【DL】",
+    "youtube_channel": 6,
+    "created_at": "2026-08-29T15:35:38.132Z",
+    "discord_sent": true
+  }
+},
+{
+  "model": "notifier_app.notificationlog",
+  "pk": 34,
+  "fields": {
+    "log_type": "video",
+    "status": "failed",
+    "title": "กะมาแค่ชั่วโมงเดียวแต่ลากไปสาม!",
+    "message": "\n\nกะมาแค่ชั่วโมงเดียวแต่ลากไปสาม!\n\nhttps://www.youtube.com/watch?v=vClYDzeYCcY\n\nChannel: Hoshi_1489【DL】",
+    "youtube_channel": 6,
+    "created_at": "2026-08-29T15:35:38.160Z",
+    "discord_sent": true
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 271,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-29T15:35:30.038Z",
     "status": "success",
-    "title": "strinova - 003 aomimama",
-    "message": "🎬 New Video!\n\nstrinova - 003 aomimama\n\nhttps://www.youtube.com/watch?v=cs1WXRu4pug\n\nChannel: Aomi-mama",
-    "youtube_channel": 1,
-    "created_at": "2026-08-28T11:15:08.717Z",
-    "discord_sent": true
+    "videos_found": 1,
+    "live_streams_found": 1,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 272,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-29T15:35:31.222Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 1,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 273,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-29T15:35:38.962Z",
+    "status": "success",
+    "videos_found": 1,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 274,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-29T15:35:39.050Z",
+    "status": "success",
+    "videos_found": 1,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 275,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-29T15:35:44.571Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 276,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-29T15:35:44.591Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 277,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-29T15:35:48.896Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 1,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 278,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-29T15:35:54.743Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 279,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-29T15:36:00.381Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 280,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-29T15:40:45.429Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 1,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 281,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-29T15:40:45.465Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 1,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 282,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-29T15:40:51.031Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 283,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-29T15:40:51.041Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 284,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-29T15:40:56.564Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 285,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-29T15:40:56.615Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 286,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-29T15:41:01.158Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 1,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 287,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-29T15:41:06.703Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 288,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-29T15:41:12.292Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 289,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-29T15:45:57.414Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 1,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 290,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-29T15:45:57.415Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 1,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 291,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-29T15:46:02.989Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 292,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-29T15:46:03.019Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 293,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-29T15:46:08.535Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 294,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-29T15:46:08.542Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 295,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-29T15:46:13.047Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 1,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 296,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-29T15:46:18.659Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 297,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-29T15:46:24.212Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
   }
 },
 {
   "model": "notifier_app.postedcontent",
-  "pk": 1,
+  "pk": 3,
   "fields": {
     "content_type": "video",
-    "youtube_id": "cs1WXRu4pug",
-    "title": "strinova - 003 aomimama",
-    "url": "https://www.youtube.com/watch?v=cs1WXRu4pug",
-    "channel": 1,
-    "facebook_post_id": "559266107277550_122204740256800527",
-    "posted_at": "2026-08-28T11:15:08.712Z"
+    "youtube_id": "FKsA_hFkSyI",
+    "title": "【LIVE】The Evil Within 2",
+    "url": "https://www.youtube.com/watch?v=FKsA_hFkSyI",
+    "channel": 4,
+    "facebook_post_id": "559266107277550_122204866880800527",
+    "posted_at": "2026-08-29T15:48:18.482Z"
   }
 },
 {
-  "model": "auth.permission",
-  "pk": 45,
+  "model": "youtube_api.youtubeapikey",
+  "pk": 8,
   "fields": {
-    "name": "Can add log entry",
-    "content_type": 12,
-    "codename": "add_logentry"
+    "key": "AIzaSyBAY_Z8Oeksd8HY9V3gNJPrLQ39wza_MTc",
+    "name": "AIzaSyBAY_Z8Oeksd8HY9V3gNJPrLQ39wza_MTc",
+    "daily_quota": 10000,
+    "quota_used_today": 0,
+    "is_use": true,
+    "last_used_at": null,
+    "created_at": "2026-08-29T15:41:52.804Z"
   }
 },
 {
-  "model": "auth.permission",
-  "pk": 46,
+  "model": "youtube_api.youtubeapikey",
+  "pk": 9,
   "fields": {
-    "name": "Can change log entry",
-    "content_type": 12,
-    "codename": "change_logentry"
+    "key": "AIzaSyDs6X_es0XIsxvD8hRl-WKXVbOyERc9XuI",
+    "name": "AIzaSyDs6X_es0XIsxvD8hRl-WKXVbOyERc9XuI",
+    "daily_quota": 10000,
+    "quota_used_today": 0,
+    "is_use": false,
+    "last_used_at": null,
+    "created_at": "2026-08-29T15:42:45.374Z"
   }
 },
 {
-  "model": "auth.permission",
-  "pk": 47,
+  "model": "youtube_api.youtubeapikey",
+  "pk": 10,
   "fields": {
-    "name": "Can delete log entry",
-    "content_type": 12,
-    "codename": "delete_logentry"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 48,
-  "fields": {
-    "name": "Can view log entry",
-    "content_type": 12,
-    "codename": "view_logentry"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 49,
-  "fields": {
-    "name": "Can add permission",
-    "content_type": 14,
-    "codename": "add_permission"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 50,
-  "fields": {
-    "name": "Can change permission",
-    "content_type": 14,
-    "codename": "change_permission"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 51,
-  "fields": {
-    "name": "Can delete permission",
-    "content_type": 14,
-    "codename": "delete_permission"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 52,
-  "fields": {
-    "name": "Can view permission",
-    "content_type": 14,
-    "codename": "view_permission"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 53,
-  "fields": {
-    "name": "Can add group",
-    "content_type": 13,
-    "codename": "add_group"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 54,
-  "fields": {
-    "name": "Can change group",
-    "content_type": 13,
-    "codename": "change_group"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 55,
-  "fields": {
-    "name": "Can delete group",
-    "content_type": 13,
-    "codename": "delete_group"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 56,
-  "fields": {
-    "name": "Can view group",
-    "content_type": 13,
-    "codename": "view_group"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 57,
-  "fields": {
-    "name": "Can add user",
-    "content_type": 15,
-    "codename": "add_user"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 58,
-  "fields": {
-    "name": "Can change user",
-    "content_type": 15,
-    "codename": "change_user"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 59,
-  "fields": {
-    "name": "Can delete user",
-    "content_type": 15,
-    "codename": "delete_user"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 60,
-  "fields": {
-    "name": "Can view user",
-    "content_type": 15,
-    "codename": "view_user"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 61,
-  "fields": {
-    "name": "Can add content type",
-    "content_type": 16,
-    "codename": "add_contenttype"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 62,
-  "fields": {
-    "name": "Can change content type",
-    "content_type": 16,
-    "codename": "change_contenttype"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 63,
-  "fields": {
-    "name": "Can delete content type",
-    "content_type": 16,
-    "codename": "delete_contenttype"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 64,
-  "fields": {
-    "name": "Can view content type",
-    "content_type": 16,
-    "codename": "view_contenttype"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 65,
-  "fields": {
-    "name": "Can add session",
-    "content_type": 17,
-    "codename": "add_session"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 66,
-  "fields": {
-    "name": "Can change session",
-    "content_type": 17,
-    "codename": "change_session"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 67,
-  "fields": {
-    "name": "Can delete session",
-    "content_type": 17,
-    "codename": "delete_session"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 68,
-  "fields": {
-    "name": "Can view session",
-    "content_type": 17,
-    "codename": "view_session"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 69,
-  "fields": {
-    "name": "Can add Global Settings",
-    "content_type": 18,
-    "codename": "add_globalsettings"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 70,
-  "fields": {
-    "name": "Can change Global Settings",
-    "content_type": 18,
-    "codename": "change_globalsettings"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 71,
-  "fields": {
-    "name": "Can delete Global Settings",
-    "content_type": 18,
-    "codename": "delete_globalsettings"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 72,
-  "fields": {
-    "name": "Can view Global Settings",
-    "content_type": 18,
-    "codename": "view_globalsettings"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 73,
-  "fields": {
-    "name": "Can add YouTube Channel",
-    "content_type": 22,
-    "codename": "add_youtubechannel"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 74,
-  "fields": {
-    "name": "Can change YouTube Channel",
-    "content_type": 22,
-    "codename": "change_youtubechannel"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 75,
-  "fields": {
-    "name": "Can delete YouTube Channel",
-    "content_type": 22,
-    "codename": "delete_youtubechannel"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 76,
-  "fields": {
-    "name": "Can view YouTube Channel",
-    "content_type": 22,
-    "codename": "view_youtubechannel"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 77,
-  "fields": {
-    "name": "Can add Post Preset",
-    "content_type": 21,
-    "codename": "add_postpreset"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 78,
-  "fields": {
-    "name": "Can change Post Preset",
-    "content_type": 21,
-    "codename": "change_postpreset"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 79,
-  "fields": {
-    "name": "Can delete Post Preset",
-    "content_type": 21,
-    "codename": "delete_postpreset"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 80,
-  "fields": {
-    "name": "Can view Post Preset",
-    "content_type": 21,
-    "codename": "view_postpreset"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 81,
-  "fields": {
-    "name": "Can add Notification Log",
-    "content_type": 19,
-    "codename": "add_notificationlog"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 82,
-  "fields": {
-    "name": "Can change Notification Log",
-    "content_type": 19,
-    "codename": "change_notificationlog"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 83,
-  "fields": {
-    "name": "Can delete Notification Log",
-    "content_type": 19,
-    "codename": "delete_notificationlog"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 84,
-  "fields": {
-    "name": "Can view Notification Log",
-    "content_type": 19,
-    "codename": "view_notificationlog"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 85,
-  "fields": {
-    "name": "Can add Posted Content",
-    "content_type": 20,
-    "codename": "add_postedcontent"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 86,
-  "fields": {
-    "name": "Can change Posted Content",
-    "content_type": 20,
-    "codename": "change_postedcontent"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 87,
-  "fields": {
-    "name": "Can delete Posted Content",
-    "content_type": 20,
-    "codename": "delete_postedcontent"
-  }
-},
-{
-  "model": "auth.permission",
-  "pk": 88,
-  "fields": {
-    "name": "Can view Posted Content",
-    "content_type": 20,
-    "codename": "view_postedcontent"
-  }
-},
-{
-  "model": "auth.user",
-  "pk": 1,
-  "fields": {
-    "password": "pbkdf2_sha256$1500000$rJ3weR8svYyKAz47bBRJxE$U3YnnmiR/qyjRZp9FwUfjn2VcOIOv0cFIQqA9uFAAqY=",
-    "last_login": "2026-08-28T11:23:15.716Z",
-    "is_superuser": true,
-    "username": "admin",
-    "first_name": "",
-    "last_name": "",
-    "email": "admin@example.com",
-    "is_staff": true,
-    "is_active": true,
-    "date_joined": "2026-08-28T11:22:15.768Z",
-    "groups": [],
-    "user_permissions": []
+    "key": "AIzaSyCxc3tHMJAkrJJ1KL9beLdYPK3EdG5JMO0",
+    "name": "AIzaSyCxc3tHMJAkrJJ1KL9beLdYPK3EdG5JMO0",
+    "daily_quota": 10000,
+    "quota_used_today": 0,
+    "is_use": false,
+    "last_used_at": null,
+    "created_at": "2026-08-29T15:45:03.795Z"
   }
 }
 ]

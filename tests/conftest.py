@@ -1,9 +1,9 @@
-"""
-Pytest fixtures for Django project.
+"""Pytest fixtures for Django project.
 Provides shared test data and helpers.
 """
 import pytest
 from django.test import override_settings
+from django.db import connection
 
 
 @pytest.fixture(scope='session')
@@ -161,7 +161,4 @@ def mock_settings_data():
     }
 
 
-@pytest.fixture(autouse=True)
-def clean_db_after_each(transactional_db):
-    """Wrap each test in a transaction that rolls back, preserving data."""
-    yield
+

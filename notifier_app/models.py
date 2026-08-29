@@ -18,9 +18,9 @@ class GlobalSettings(models.Model):
         help_text="YouTube Data API v3 key (get from Google Cloud Console)"
     )
     youtube_poll_interval = models.IntegerField(
-        default=300,
+        default=18000,
         validators=[MinValueValidator(10)],
-        help_text="How often (in seconds) to check for new videos/live streams"
+        help_text="How often (in seconds) to check for new videos/live streams (default: 18000 = 5 hours)"
     )
     facebook_page_id = models.CharField(
         max_length=255,
@@ -91,6 +91,11 @@ class YouTubeChannel(models.Model):
     active = models.BooleanField(
         default=True,
         help_text="Whether to monitor this channel for new videos/live streams"
+    )
+    last_check_time = models.DateTimeField(
+        null=True,
+        blank=True,
+        help_text="Last time this channel was checked for new videos"
     )
     created_at = models.DateTimeField(auto_now_add=True)
 

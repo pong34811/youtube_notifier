@@ -1,0 +1,23 @@
+{% extends "admin/change_form.html" %}
+{% load i18n admin_urls %}
+
+{% block submit_buttons_bottom %}
+{{ block.super }}
+
+<div class="submit-row" style="background: #f0f0f0; padding: 10px 15px; margin-top: 10px; border-radius: 4px;">
+    <p style="margin: 0 0 8px 0; color: #666; font-size: 13px;">
+        🧪 Discord Webhook — Send a test embed to verify your webhook is working.
+    </p>
+    <a href="{% url 'admin:globalsettings_test_discord_webhook' %}"
+       class="btn"
+       style="background: #5865F2; color: white; padding: 8px 16px; border-radius: 4px; text-decoration: none; font-weight: bold; display: inline-block; border: none; cursor: pointer; font-size: 13px;"
+       onclick="return confirm('Send a test Discord embed to your webhook?');">
+        📨 Send Test Webhook
+    </a>
+    {% if test_webhook_result %}
+        <span style="margin-left: 12px; font-size: 13px; {% if test_webhook_success %}color: #28a745;{% else %}color: #dc3545;{% endif %}">
+            {{ test_webhook_result }}
+        </span>
+    {% endif %}
+</div>
+{% endblock %}

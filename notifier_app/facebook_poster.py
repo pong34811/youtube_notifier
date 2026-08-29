@@ -18,6 +18,7 @@ class FacebookPoster:
         self.api_version = settings_obj.facebook_api_version
         self.base_url = f"https://graph.facebook.com/{self.api_version}"
         self.last_post_id = ""
+        self.last_error = ""
 
     def post(self, message: str, image_url: str = None) -> bool:
         """Post a message to the Facebook Page. Returns True if successful."""
@@ -47,12 +48,15 @@ class FacebookPoster:
             result = response.json()
             if 'id' in result:
                 self.last_post_id = result['id']
+                self.last_error = ""
                 logger.info(f"Posted to Facebook: {result['id']}")
                 return True
             else:
+                self.last_error = str(result)
                 logger.error(f"Facebook post failed: {result}")
                 return False
         except requests.exceptions.RequestException as e:
+            self.last_error = str(e)
             logger.error(f"Error posting to Facebook: {e}")
             return False
 
@@ -75,7 +79,8 @@ class FacebookPoster:
         # Step 1: Download image from source
         image_data = self._download_image(image_url)
         if not image_data:
-            logger.warning(f"Failed to download image from {image_url}")
+            self.last_error = f"Failed to download image from {image_url}"
+            logger.warning(self.last_error)
             return False
 
         # Step 2: Upload to Facebook using multipart form
@@ -94,20 +99,25 @@ class FacebookPoster:
 
             if response.status_code != 200:
                 error_msg = result.get('error', {}).get('message', 'Unknown error')
-                logger.error(f"Facebook image post failed ({response.status_code}): {error_msg}")
+                self.last_error = f"FB error ({response.status_code}): {error_msg}"
+                logger.error(self.last_error)
                 return False
 
             if 'post_id' in result:
                 self.last_post_id = result['post_id']
+                self.last_error = ""
                 logger.info(f"Posted to Facebook with image: {result['post_id']}")
                 return True
             elif 'id' in result:
                 self.last_post_id = result['id']
+                self.last_error = ""
                 logger.info(f"Posted to Facebook with image: {result['id']}")
                 return True
             else:
+                self.last_error = str(result)
                 logger.error(f"Facebook post with image failed: {result}")
                 return False
         except requests.exceptions.RequestException as e:
+            self.last_error = str(e)
             logger.error(f"Error posting to Facebook with image: {e}")
             return False

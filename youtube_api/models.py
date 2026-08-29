@@ -67,3 +67,25 @@ class YouTubeAPIKey(models.Model):
         if reason:
             logger.warning(f"API key rotated out: {reason}")
         self.save(update_fields=['is_use'])
+
+    def increment_quota(self, units=1):
+        """Increment quota usage counter."""
+        self.quota_used_today += units
+        self.last_used_at = None  # will be set by caller
+        self.save(update_fields=['quota_used_today'])
+
+    @property
+    def quota_remaining(self):
+        """Remaining quota for today."""
+        return max(0, self.daily_quota - self.quota_used_today)
+
+    @property
+    def quota_percent_used(self):
+        """Percentage of quota used."""
+        if self.daily_quota == 0:
+            return 100
+        return (self.quota_used_today / self.daily_quota) * 100
+
+    def is_quota_low(self, threshold=0.8):
+        """Check if quota is below threshold (default 80%)."""
+        return self.quota_percent_used >= (threshold * 100)

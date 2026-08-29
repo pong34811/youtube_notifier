@@ -87,3 +87,25 @@ Run periodically to check for:
 - Keep pages concise and well-structured
 - Use frontmatter on every page
 - Flag contradictions between sources explicitly
+
+## ⚠️ CRITICAL RULES (Lessons Learned)
+
+### MANDATORY WORKFLOW — Every Task
+1. **READ CLAUDE.md** — ก่อนเริ่มทำอะไรทุกครั้ง
+2. **CREATE SKILL** — สร้าง wiki page บันทึกสิ่งที่จะทำ
+3. **THEN WORK** — ค่อยลงมือทำ
+
+**ห้ามข้ามขั้นตอน ห้ามทำก่อนอ่าน ห้ามทำก่อนสร้าง skill**
+
+### Database Safety
+- **NEVER run `makemigrations` without checking existing data first**
+- **ALWAYS backup database before migration**: `cp db.sqlite3 db.sqlite3.backup`
+- **NEVER run `loaddata` with fixture files that have hardcoded PKs**
+- **Check database state before ANY operation**
+- **When in doubt, DON'T TOUCH the database — ask the user**
+
+### Code Changes
+- **Read existing code before modifying** — understand the full context
+- **Run tests after changes** — don't assume your code works
+- **Don't break what already works** — be conservative with changes
+- **Check for side effects** — a change in one file might break another

@@ -7,7 +7,7 @@ import time
 import threading
 import logging
 from typing import Callable, Optional
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
@@ -19,6 +19,12 @@ except ImportError:
     YouTubeAPIKey = None
 
 logger = logging.getLogger(__name__)
+
+# YouTube Data API v3 quota costs (units per request)
+QUOTA_COST_CHANNELS_LIST = 1
+QUOTA_COST_PLAYLIST_ITEMS_LIST = 1
+QUOTA_COST_SEARCH_LIST = 100  # แพงมาก!
+QUOTA_COST_THRESHOLD = 0.8  # rotate เมื่อใช้ > 80%
 
 
 class YouTubeMonitor:
@@ -33,7 +39,6 @@ class YouTubeMonitor:
         self._trigger_event = threading.Event()
         self._youtube = None
         self._current_key = None
-        self._last_check_times = {}  # channel_id -> last check datetime
 
     def reload_settings(self):
         """
@@ -52,36 +57,61 @@ class YouTubeMonitor:
             self._current_key = settings.youtube_api_key
         return self._youtube
 
-    def _try_rotate_key(self, error):
-        """Try to rotate to next active API key when quota exceeded."""
+    def _try_rotate_key(self, error=None):
+        """Rotate to next API key with lowest quota usage."""
         if not YouTubeAPIKey:
             return False
 
         current_key = GlobalSettings.get_settings().youtube_api_key
         try:
-            # Find next active key
-            next_key = YouTubeAPIKey.objects.filter(
-                is_use=True
-            ).exclude(key=current_key).order_by('created_at').first()
+            # Find key with lowest quota usage (not current)
+            next_key = YouTubeAPIKey.objects.exclude(
+                key=current_key
+            ).order_by('quota_used_today', 'created_at').first()
 
             if next_key:
-                # Mark current key as inactive to prevent immediate re-use
+                # Mark current key as inactive
                 YouTubeAPIKey.objects.filter(key=current_key).update(is_use=False)
                 # Activate next key
                 next_key.rotate_in()
                 GlobalSettings.get_settings().youtube_api_key = next_key.key
                 GlobalSettings.get_settings().save()
-                # Reset client to use new key
+                # Reset client
                 self._youtube = None
                 self._current_key = None
-                logger.info(f"Rotated API key from {current_key[:10]}... to {next_key.key[:10]}...")
+                reason = "429 error" if error else "quota low"
+                logger.info(f"Rotated key: {current_key[:10]}... -> {next_key.key[:10]}... ({reason})")
                 return True
             else:
-                logger.error(f"No more active API keys available for rotation")
+                logger.error("No more API keys available")
                 return False
         except Exception as e:
-            logger.error(f"Error rotating API key: {e}")
+            logger.error(f"Rotation error: {e}")
             return False
+
+    def _check_quota_and_rotate(self):
+        """Proactively rotate if current key quota is low."""
+        if not YouTubeAPIKey:
+            return
+
+        current_key_str = GlobalSettings.get_settings().youtube_api_key
+        try:
+            current_key_obj = YouTubeAPIKey.objects.get(key=current_key_str)
+            if current_key_obj.is_quota_low(QUOTA_COST_THRESHOLD):
+                logger.warning(f"Key quota low: {current_key_obj.quota_percent_used:.0f}%, rotating...")
+                self._try_rotate_key()
+        except YouTubeAPIKey.DoesNotExist:
+            pass
+
+    def _track_quota(self, units):
+        """Track quota usage for current key."""
+        if not YouTubeAPIKey:
+            return
+        try:
+            key_obj = YouTubeAPIKey.objects.get(key=GlobalSettings.get_settings().youtube_api_key)
+            key_obj.increment_quota(units)
+        except YouTubeAPIKey.DoesNotExist:
+            pass
 
     def start(self):
         """Start the monitoring thread."""
@@ -130,7 +160,7 @@ class YouTubeMonitor:
 
                 # Check each active channel
                 channels = YouTubeChannel.objects.filter(active=True)
-                for channel in channels:
+                for i, channel in enumerate(channels):
                     if self._stop_event.is_set():
                         break
                     try:
@@ -145,6 +175,9 @@ class YouTubeMonitor:
                             youtube_channel=channel,
                             discord_logger=discord_logger
                         )
+                    # Delay 5s between channels to avoid burst API calls
+                    if i < len(channels) - 1:
+                        self._wait(self._stop_event, timeout=5)
 
                 # Wait for next interval or trigger
                 self._wait(self._stop_event, self._trigger_event, timeout=settings.youtube_poll_interval)
@@ -169,7 +202,9 @@ class YouTubeMonitor:
 
     def _check_channel(self, channel: YouTubeChannel, facebook_poster, discord_logger):
         """Check a single YouTube channel for new videos and live streams."""
-        start_time = datetime.now()
+        # Check quota before starting
+        self._check_quota_and_rotate()
+
         youtube = self._get_youtube_client()
         if not youtube:
             ChannelCheckLog.objects.create(
@@ -185,29 +220,30 @@ class YouTubeMonitor:
                 part='contentDetails',
                 id=channel.channel_id
             ).execute()
+            self._track_quota(QUOTA_COST_CHANNELS_LIST)
         except HttpError as e:
             if e.resp.status == 429:
-                logger.warning(f"YouTube API quota exceeded for channel {channel.name}, trying to rotate key...")
+                logger.warning(f"429 for {channel.name}, rotating...")
                 if self._try_rotate_key(e):
-                    # Try again with new key
                     try:
                         youtube = self._get_youtube_client()
                         channel_response = youtube.channels().list(
                             part='contentDetails',
                             id=channel.channel_id
                         ).execute()
+                        self._track_quota(QUOTA_COST_CHANNELS_LIST)
                     except HttpError as e2:
-                        logger.error(f"YouTube API error after rotation for channel {channel.name}: {e2}")
+                        logger.error(f"Error after rotation: {e2}")
                         return
                 else:
-                    logger.error(f"No more API keys available for channel {channel.name}")
+                    logger.error(f"No keys left for {channel.name}")
                     return
             else:
-                logger.error(f"YouTube API error for channel {channel.name}: {e}")
+                logger.error(f"YouTube error for {channel.name}: {e}")
                 return
 
         if not channel_response.get('items'):
-            logger.warning(f"No channel found with ID: {channel.channel_id}")
+            logger.warning(f"No channel found: {channel.channel_id}")
             return
 
         uploads_playlist_id = channel_response['items'][0]['contentDetails']['relatedPlaylists']['uploads']
@@ -219,19 +255,27 @@ class YouTubeMonitor:
                 playlistId=uploads_playlist_id,
                 maxResults=5
             ).execute()
+            self._track_quota(QUOTA_COST_PLAYLIST_ITEMS_LIST)
         except HttpError as e:
-            logger.error(f"YouTube API error for playlist {uploads_playlist_id}: {e}")
+            logger.error(f"Playlist error: {e}")
             return
 
-        # Get the last check time for this channel (default to 1 hour ago)
-        last_check = self._last_check_times.get(channel.channel_id)
+        # Get the last check time for this channel (from DB or default to start of today)
+        last_check = channel.last_check_time
         if last_check is None:
-            from datetime import timedelta
-            last_check = datetime.now() - timedelta(hours=1)
+            # Default: start of today 00:15 Thai time (UTC+7) = 17:15 UTC previous day
+            now_utc = datetime.now(timezone.utc)
+            if now_utc.hour > 17 or (now_utc.hour == 17 and now_utc.minute >= 15):
+                # Past 17:15 UTC = past 00:15 Thai, use today's 17:15 UTC
+                last_check = now_utc.replace(hour=17, minute=15, second=0, microsecond=0)
+            else:
+                # Before 17:15 UTC = before 00:15 Thai, use yesterday's 17:15 UTC
+                from datetime import timedelta
+                last_check = (now_utc - timedelta(days=1)).replace(hour=17, minute=15, second=0, microsecond=0)
 
         for item in playlist_response.get('items', []):
             snippet = item['snippet']
-            published_at = datetime.strptime(snippet['publishedAt'], '%Y-%m-%dT%H:%M:%SZ')
+            published_at = datetime.strptime(snippet['publishedAt'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc)
 
             if published_at <= last_check:
                 continue
@@ -254,74 +298,73 @@ class YouTubeMonitor:
         videos_found = 0
         for item in playlist_response.get('items', []):
             snippet = item['snippet']
-            published_at = datetime.strptime(snippet['publishedAt'], '%Y-%m-%dT%H:%M:%SZ')
+            published_at = datetime.strptime(snippet['publishedAt'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc)
             if published_at > last_check:
                 videos_found += 1
 
-        # Update last check time
-        self._last_check_times[channel.channel_id] = datetime.now()
+        # Update last check time in DB
+        channel.last_check_time = datetime.now(timezone.utc)
+        channel.save(update_fields=['last_check_time'])
 
-        # Check for active live streams
+        # Check for active live streams (skip if quota low - saves 100 units/channel)
         live_found = 0
+        skip_live = False
         try:
-            search_response = youtube.search().list(
-                part='snippet',
-                channelId=channel.channel_id,
-                eventType='live',
-                type='video'
-            ).execute()
-        except HttpError as e:
-            if e.resp.status == 429:
-                logger.warning(f"YouTube API quota exceeded searching live streams, trying to rotate key...")
-                if self._try_rotate_key(e):
-                    try:
-                        youtube = self._get_youtube_client()
-                        search_response = youtube.search().list(
-                            part='snippet',
-                            channelId=channel.channel_id,
-                            eventType='live',
-                            type='video'
-                        ).execute()
-                    except HttpError as e2:
-                        logger.error(f"YouTube API error after rotation for live search: {e2}")
-                        ChannelCheckLog.objects.create(
-                            youtube_channel=channel,
-                            status='failed',
-                            videos_found=videos_found,
-                            live_streams_found=live_found,
-                            error_message=str(e2)
-                        )
+            key_obj = YouTubeAPIKey.objects.get(key=GlobalSettings.get_settings().youtube_api_key)
+            if key_obj.is_quota_low(0.7):  # skip if >70% used
+                skip_live = True
+                logger.info(f"Skipping live search for {channel.name} (quota: {key_obj.quota_percent_used:.0f}%)")
+        except Exception:
+            pass
+
+        if not skip_live:
+            try:
+                search_response = youtube.search().list(
+                    part='snippet',
+                    channelId=channel.channel_id,
+                    eventType='live',
+                    type='video'
+                ).execute()
+                self._track_quota(QUOTA_COST_SEARCH_LIST)
+            except HttpError as e:
+                if e.resp.status == 429:
+                    logger.warning(f"429 on live search, rotating...")
+                    if self._try_rotate_key(e):
+                        try:
+                            youtube = self._get_youtube_client()
+                            search_response = youtube.search().list(
+                                part='snippet',
+                                channelId=channel.channel_id,
+                                eventType='live',
+                                type='video'
+                            ).execute()
+                            self._track_quota(QUOTA_COST_SEARCH_LIST)
+                        except HttpError as e2:
+                            logger.error(f"Live search error after rotation: {e2}")
+                            return
+                    else:
+                        logger.error("No keys left for live search")
                         return
                 else:
-                    logger.error(f"No more API keys available for live stream search")
+                    logger.error(f"Live search error: {e}")
                     return
-            else:
-                logger.error(f"YouTube API error searching live streams: {e}")
-                ChannelCheckLog.objects.create(
-                    youtube_channel=channel,
-                    status='failed',
-                    videos_found=videos_found,
-                    live_streams_found=live_found,
-                    error_message=str(e)
-                )
-                return
 
-        for item in search_response.get('items', []):
-            snippet = item['snippet']
-            video_id = item['id']['videoId']
-            live_found += 1
-            video_data = {
-                'id': video_id,
-                'title': snippet['title'],
-                'description': snippet['description'],
-                'published_at': datetime.strptime(snippet['publishedAt'], '%Y-%m-%dT%H:%M:%SZ'),
-                'channel_id': channel.channel_id,
-                'channel_title': snippet['channelTitle'],
-                'channel_name': channel.name,
-                'url': f"https://www.youtube.com/watch?v={video_id}"
-            }
+            for item in search_response.get('items', []):
+                snippet = item['snippet']
+                video_id = item['id']['videoId']
+                live_found += 1
+                video_data = {
+                    'id': video_id,
+                    'title': snippet['title'],
+                    'description': snippet['description'],
+                    'published_at': datetime.strptime(snippet['publishedAt'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc),
+                    'channel_id': channel.channel_id,
+                    'channel_title': snippet['channelTitle'],
+                    'channel_name': channel.name,
+                    'url': f"https://www.youtube.com/watch?v={video_id}"
+                }
 
-            self._handle_new_live_stream(video_data, channel, facebook_poster, discord_logger)
+                self._handle_new_live_stream(video_data, channel, facebook_poster, discord_logger)
 
         # Record check log
         ChannelCheckLog.objects.create(
@@ -333,9 +376,18 @@ class YouTubeMonitor:
 
     def _handle_new_video(self, video_data: dict, channel: YouTubeChannel, facebook_poster, discord_logger):
         """Handle a new video: check for duplicates, post to Facebook, log, notify Discord."""
-        # Check if already posted
+        # Check if already posted to Facebook
         if PostedContent.objects.filter(content_type='video', youtube_id=video_data['id']).exists():
             logger.debug(f"Already posted video: {video_data['title']}")
+            return
+
+        # Check if already notified (even if FB post failed)
+        if NotificationLog.objects.filter(
+            log_type='video',
+            title=video_data['title'],
+            youtube_channel=channel
+        ).exclude(status='failed').exists():
+            logger.debug(f"Already notified video: {video_data['title']}")
             return
 
         # Get the active preset for videos
@@ -343,7 +395,8 @@ class YouTubeMonitor:
         if not preset:
             logger.warning("No active video preset found. Skipping post.")
             self._log('video', 'skipped', video_data['title'],
-                     "No active video preset configured.", channel, discord_logger)
+                     "No active video preset configured.", channel, discord_logger,
+                     video_data=video_data)
             return
 
         message = preset.render(video_data)
@@ -368,28 +421,42 @@ class YouTubeMonitor:
                 }
             )
 
-        # Log
+        # Build error message for Discord embed (kept separate from log message)
+        fb_error = facebook_poster.last_error if not success and facebook_poster.last_error else None
+
         self._log(
             log_type='video',
             status=status,
             title=video_data['title'],
             message=message,
             youtube_channel=channel,
-            discord_logger=discord_logger
+            discord_logger=discord_logger,
+            video_data=video_data,
+            error_message=fb_error,
         )
 
     def _handle_new_live_stream(self, video_data: dict, channel: YouTubeChannel, facebook_poster, discord_logger):
         """Handle a new live stream."""
-        # Check if already posted
+        # Check if already posted to Facebook
         if PostedContent.objects.filter(content_type='live', youtube_id=video_data['id']).exists():
             logger.debug(f"Already posted live stream: {video_data['title']}")
+            return
+
+        # Check if already notified (even if FB post failed)
+        if NotificationLog.objects.filter(
+            log_type='live',
+            title=video_data['title'],
+            youtube_channel=channel
+        ).exclude(status='failed').exists():
+            logger.debug(f"Already notified live stream: {video_data['title']}")
             return
 
         preset = PostPreset.objects.filter(event_type='live', is_active=True).first()
         if not preset:
             logger.warning("No active live stream preset found. Skipping post.")
             self._log('live', 'skipped', video_data['title'],
-                     "No active live stream preset configured.", channel, discord_logger)
+                     "No active live stream preset configured.", channel, discord_logger,
+                     video_data=video_data)
             return
 
         message = preset.render(video_data)
@@ -414,18 +481,23 @@ class YouTubeMonitor:
                 }
             )
 
-        # Log
+        # Build error message for Discord embed (kept separate from log message)
+        fb_error = facebook_poster.last_error if not success and facebook_poster.last_error else None
+
         self._log(
             log_type='live',
             status=status,
             title=video_data['title'],
             message=message,
             youtube_channel=channel,
-            discord_logger=discord_logger
+            discord_logger=discord_logger,
+            video_data=video_data,
+            error_message=fb_error,
         )
 
-    def _log(self, log_type, status, title, message, youtube_channel, discord_logger):
-        """Create a NotificationLog entry and optionally send to Discord."""
+    def _log(self, log_type, status, title, message, youtube_channel, discord_logger, video_data=None, error_message=None):
+        """Create a NotificationLog entry and optionally send a rich embed to Discord."""
+        # Store clean message in DB (error goes to Discord embed only)
         log_entry = NotificationLog.objects.create(
             log_type=log_type,
             status=status,
@@ -434,9 +506,40 @@ class YouTubeMonitor:
             youtube_channel=youtube_channel,
         )
 
-        # Send to Discord
+        # Send to Discord with rich embed
         if discord_logger:
-            discord_msg = f"[{log_type.upper()}] {status.upper()}: {title}\n{message}"
-            sent = discord_logger.log(discord_msg)
+            # Extract structured data from video_data if available
+            video_url = ''
+            thumbnail_url = ''
+            published_at = None
+            channel_name = youtube_channel.name if youtube_channel else ''
+
+            if video_data:
+                video_url = video_data.get('url', '')
+                published_at = video_data.get('published_at')
+                video_id = video_data.get('id', '')
+                if video_id:
+                    thumbnail_url = f"https://img.youtube.com/vi/{video_id}/maxresdefault.jpg"
+
+            # Build extra fields for error display
+            extra_fields = []
+            if error_message:
+                extra_fields.append({
+                    'name': '\u274c Error',
+                    'value': error_message[:1024],  # Discord field value limit
+                    'inline': False,
+                })
+
+            sent = discord_logger.log_embed(
+                log_type=log_type,
+                status=status,
+                title=title,
+                message=message,
+                youtube_channel_name=channel_name,
+                video_url=video_url,
+                thumbnail_url=thumbnail_url,
+                published_at=published_at,
+                extra_fields=extra_fields or None,
+            )
             log_entry.discord_sent = sent
             log_entry.save(update_fields=['discord_sent'])
