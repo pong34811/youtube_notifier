@@ -201,6 +201,7 @@ class FacebookPoster:
             "days_remaining": None,
             "needs_refresh": True,
             "error": None,
+            "user_token_configured": bool(self.user_access_token),
         }
 
         if not self.access_token:
@@ -272,55 +273,73 @@ class FacebookPoster:
             logger.error(self.last_error)
             return False
 
-        # Get page access token
-        url = f"{self.base_url}/{user_id}/accounts"
+        # Get page access token directly (v26.0+ doesn't support /me/accounts without pages_show_list)
+        url = f"{self.base_url}/{self.page_id}"
         params = {
             "access_token": self.user_access_token,
+            "fields": "id,name,access_token",
         }
 
         try:
             response = requests.get(url, params=params, timeout=15)
             result = response.json()
 
-            if "data" not in result:
+            if "error" in result:
                 error_msg = result.get("error", {}).get("message", str(result))
-                self.last_error = f"Failed to get pages: {error_msg}"
+                self.last_error = f"Failed to get page token: {error_msg}"
                 logger.error(self.last_error)
                 return False
 
-            # Find our page in the list
-            for page in result["data"]:
-                if str(page.get("id")) == str(self.page_id):
-                    new_token = page.get("access_token")
-                    if new_token:
-                        self.access_token = new_token
-                        self.last_error = ""
-                        logger.info(f"Successfully refreshed page token for page {self.page_id}")
+            if "access_token" not in result:
+                self.last_error = "Page found but no access_token returned"
+                logger.error(self.last_error)
+                return False
 
-                        # Update settings in database if provided
-                        if settings_obj:
-                            settings_obj.facebook_access_token = new_token
-                            settings_obj.facebook_token_expires_at = (
-                                datetime.now(timezone.utc) + timedelta(days=60)
-                            )
-                            settings_obj.save(
-                                update_fields=["facebook_access_token", "facebook_token_expires_at"]
-                            )
+            new_token = result["access_token"]
+            self.access_token = new_token
+            self.last_error = ""
+            logger.info(f"Successfully refreshed page token for page {self.page_id}")
 
-                        return True
-                    else:
-                        self.last_error = "Page found but no access_token returned"
-                        logger.error(self.last_error)
-                        return False
+            # Update settings in database if provided
+            if settings_obj:
+                settings_obj.facebook_access_token = new_token
+                settings_obj.facebook_token_expires_at = (
+                    datetime.now(timezone.utc) + timedelta(days=60)
+                )
+                settings_obj.save(
+                    update_fields=["facebook_access_token", "facebook_token_expires_at"]
+                )
 
-            self.last_error = f"Page {self.page_id} not found in user's pages"
-            logger.error(self.last_error)
-            return False
+            return True
 
         except requests.exceptions.RequestException as e:
             self.last_error = f"Error refreshing page token: {e}"
             logger.error(self.last_error)
             return False
+
+    def _extend_user_token(self) -> str | None:
+        """Exchange a short-lived user token for a long-lived one (60 days)."""
+        if not self.user_access_token or not self.app_id or not self.app_secret:
+            return None
+
+        url = f"{self.base_url}/oauth/access_token"
+        params = {
+            "grant_type": "fb_exchange_token",
+            "client_id": self.app_id,
+            "client_secret": self.app_secret,
+            "fb_exchange_token": self.user_access_token,
+        }
+
+        try:
+            response = requests.get(url, params=params, timeout=15)
+            result = response.json()
+            if "access_token" in result:
+                return result["access_token"]
+            logger.error(f"Failed to extend token: {result}")
+            return None
+        except requests.exceptions.RequestException as e:
+            logger.error(f"Error extending token: {e}")
+            return None
 
     def ensure_valid_token(self, settings_obj=None) -> bool:
         """Check if token is valid, refresh if needed."""

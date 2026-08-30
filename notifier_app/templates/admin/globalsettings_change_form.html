@@ -1,23 +1,75 @@
 {% extends "admin/change_form.html" %}
 {% load i18n admin_urls %}
 
+{% block extrahead %}
+{{ block.super }}
+<style>
+.fb-status {
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 6px;
+    font-size: 13px;
+}
+.fb-status.expired { background: #fee2e2; border: 1px solid #ef4444; }
+.fb-status.urgent { background: #fef3c7; border: 1px solid #f59e0b; }
+.fb-status.ok { background: #dcfce7; border: 1px solid #22c55e; }
+.fb-status h3 { margin: 0 0 8px 0; font-size: 14px; }
+.fb-status p { margin: 4px 0; }
+.fb-actions { margin-top: 12px; }
+.fb-actions a {
+    display: inline-block;
+    padding: 6px 14px;
+    margin-right: 8px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+}
+.btn-refresh { background: #3b82f6; color: white; }
+.btn-test { background: #5865F2; color: white; }
+.btn-docs { background: #6b7280; color: white; }
+</style>
+{% endblock %}
+
 {% block submit_buttons_bottom %}
 {{ block.super }}
 
-<div class="submit-row" style="background: #f0f0f0; padding: 10px 15px; margin-top: 10px; border-radius: 4px;">
-    <p style="margin: 0 0 8px 0; color: #666; font-size: 13px;">
-        🧪 Discord Webhook — Send a test embed to verify your webhook is working.
-    </p>
-    <a href="{% url 'admin:globalsettings_test_discord_webhook' %}"
-       class="btn"
-       style="background: #5865F2; color: white; padding: 8px 16px; border-radius: 4px; text-decoration: none; font-weight: bold; display: inline-block; border: none; cursor: pointer; font-size: 13px;"
-       onclick="return confirm('Send a test Discord embed to your webhook?');">
-        📨 Send Test Webhook
-    </a>
-    {% if test_webhook_result %}
-        <span style="margin-left: 12px; font-size: 13px; {% if test_webhook_success %}color: #28a745;{% else %}color: #dc3545;{% endif %}">
-            {{ test_webhook_result }}
-        </span>
+{% if fb_token_status %}
+<div class="fb-status {% if fb_token_status.expires_at and fb_token_status.days_remaining == 0 %}expired{% elif fb_token_status.needs_refresh %}urgent{% else %}ok{% endif %}">
+    <h3>🔑 Facebook Token Status</h3>
+    <p><strong>Page Token:</strong> {% if fb_token_status.is_valid %}✅ Valid{% else %}❌ Invalid{% endif %}</p>
+    {% if fb_token_status.expires_at %}
+    <p><strong>Expires:</strong> {{ fb_token_status.expires_at }} ({{ fb_token_status.days_remaining }} days remaining)</p>
+    {% else %}
+    <p><strong>Expires:</strong> Unknown (token may be permanent)</p>
     {% endif %}
+    {% if fb_token_status.error %}
+    <p style="color: #dc2626;"><strong>Error:</strong> {{ fb_token_status.error }}</p>
+    {% endif %}
+
+    {% if not fb_token_status.user_token_configured %}
+    <p style="color: #dc2626; margin-top: 8px;">
+        ⚠️ <strong>Action Required:</strong> No User Access Token configured for auto-refresh.<br>
+        Go to <a href="https://developers.facebook.com/tools/explorer/" target="_blank">Facebook Graph API Explorer</a>,
+        generate a token with <code>pages_manage_posts</code> permission, then save it in the form below.
+    </p>
+    {% elif fb_token_status.needs_refresh %}
+    <p style="color: #dc2626; margin-top: 8px;">
+        ⚠️ <strong>Token expiring soon!</strong> Auto-refresh will attempt on next check.
+    </p>
+    {% endif %}
+
+    <div class="fb-actions">
+        <a href="{% url 'admin:globalsettings_refresh_facebook_token' %}" class="btn-refresh">
+            🔄 Refresh Token Now
+        </a>
+        <a href="{% url 'admin:globalsettings_test_discord_webhook' %}" class="btn-test">
+            📨 Test Discord
+        </a>
+        <a href="https://developers.facebook.com/tools/explorer/" target="_blank" class="btn-docs">
+            📘 Get Token
+        </a>
+    </div>
 </div>
+{% endif %}
 {% endblock %}

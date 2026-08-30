@@ -149,10 +149,14 @@ class GlobalSettingsAdmin(admin.ModelAdmin):
         ('Facebook Token Auto-Refresh', {
             'fields': ('facebook_app_id', 'facebook_app_secret', 'facebook_user_access_token', 'facebook_token_expires_at'),
             'description': (
-                'Configure App ID, App Secret, and a Long-lived User Access Token to enable automatic page token refresh.\n'
-                '\u2022 App ID & App Secret: from Facebook Developers > App Settings > Basic\n'
-                '\u2022 User Access Token: from Graph API Explorer with permissions: pages_manage_posts, pages_read_engagement, pages_show_list, pages_manage_metadata\n'
-                '\u2022 Page Access Token will be auto-refreshed every time it is about to expire.'
+                '<b>Step 1:</b> Save App ID & App Secret above (from Facebook Developers > App Settings > Basic).<br>'
+                '<b>Step 2:</b> Generate a User Access Token:<br>'
+                '&nbsp;&nbsp;1. Go to <a href="https://developers.facebook.com/tools/explorer/" target="_blank">Graph API Explorer</a><br>'
+                '&nbsp;&nbsp;2. Select this app (1082455107471147) from dropdown<br>'
+                '&nbsp;&nbsp;3. Get Token → Get User Access Token<br>'
+                '&nbsp;&nbsp;4. Add permissions: <code>pages_manage_posts</code>, <code>pages_show_list</code>, <code>pages_manage_metadata</code><br>'
+                '&nbsp;&nbsp;5. Copy the token and paste below, then Save.<br>'
+                '<b>Step 3:</b> Click "Refresh Token Now" — the system will auto-refresh the Page Token every check cycle.'
             ),
             'classes': ('collapse',),
         }),

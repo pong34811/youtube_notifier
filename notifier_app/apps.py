@@ -24,6 +24,13 @@ class NotifierAppConfig(AppConfig):
         if 'runserver' in sys.argv and os.environ.get('RUN_MAIN') != 'true':
             return
 
+        # Initialize the LLM WIKI documentation reader for mandatory workflow
+        try:
+            from .documentation_reader import LLMDocumentationReader
+            self.doc_reader = LLMDocumentationReader()
+        except ImportError:
+            self.doc_reader = None
+
         from .monitor_runner import start_monitor_thread
         from .models import GlobalSettings
         settings_obj = GlobalSettings.get_settings()
