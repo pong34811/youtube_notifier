@@ -32,6 +32,11 @@ class GlobalSettingsAdmin(admin.ModelAdmin):
                 self.admin_site.admin_view(self.test_discord_webhook_view),
                 name='globalsettings_test_discord_webhook',
             ),
+            path(
+                'refresh-facebook-token/',
+                self.admin_site.admin_view(self.refresh_facebook_token_view),
+                name='globalsettings_refresh_facebook_token',
+            ),
         ]
         return custom_urls + super().get_urls()
 
@@ -43,7 +48,7 @@ class GlobalSettingsAdmin(admin.ModelAdmin):
         settings_obj = GlobalSettings.get_settings()
 
         if not settings_obj.discord_webhook_url:
-            messages.error(request, "❌ Discord webhook URL is not configured. Please save a webhook URL first.")
+            messages.error(request, "\u274c Discord webhook URL is not configured. Please save a webhook URL first.")
             return redirect('admin:notifier_app_globalsettings_change', settings_obj.pk)
 
         discord_logger = DiscordLogger(settings_obj)
@@ -53,7 +58,7 @@ class GlobalSettingsAdmin(admin.ModelAdmin):
             log_type='info',
             status='success',
             title='Test Webhook',
-            message='This is a test message from YouTube Notifier admin.\nIf you can see this embed, your Discord webhook is working correctly! 🎉',
+            message='This is a test message from YouTube Notifier admin.\nIf you can see this embed, your Discord webhook is working correctly! \U0001f389',
             youtube_channel_name='YouTube Notifier',
             video_url='',
             thumbnail_url='',
@@ -73,20 +78,62 @@ class GlobalSettingsAdmin(admin.ModelAdmin):
         )
 
         if sent:
-            messages.success(request, "✅ Test Discord embed sent successfully! Check your Discord channel.")
+            messages.success(request, "\u2705 Test Discord embed sent successfully! Check your Discord channel.")
         else:
-            messages.error(request, "❌ Failed to send test embed. Please check your webhook URL and try again.")
+            messages.error(request, "\u274c Failed to send test embed. Please check your webhook URL and try again.")
+
+        return redirect('admin:notifier_app_globalsettings_change', settings_obj.pk)
+
+    def refresh_facebook_token_view(self, request):
+        """Refresh the Facebook Page Access Token using the User Access Token."""
+        from .facebook_poster import FacebookPoster
+
+        settings_obj = GlobalSettings.get_settings()
+
+        if not settings_obj.facebook_user_access_token:
+            messages.error(
+                request,
+                "\u274c No User Access Token configured.\n"
+                "Please set a Long-lived User Access Token in Facebook Settings first."
+            )
+            return redirect('admin:notifier_app_globalsettings_change', settings_obj.pk)
+
+        poster = FacebookPoster(settings_obj)
+        success = poster.refresh_page_token(settings_obj)
+
+        if success:
+            messages.success(
+                request,
+                "\u2705 Facebook Page Access Token refreshed successfully!\n"
+                f"New token expires: {settings_obj.facebook_token_expires_at}"
+            )
+        else:
+            messages.error(
+                request,
+                f"\u274c Failed to refresh Facebook token:\n{poster.last_error}"
+            )
 
         return redirect('admin:notifier_app_globalsettings_change', settings_obj.pk)
 
     def changeform_view(self, request, object_id=None, form_url='', extra_context=None):
         extra_context = extra_context or {}
+
+        # Token status display
+        settings_obj = GlobalSettings.get_settings()
+        if settings_obj.facebook_page_id and settings_obj.facebook_access_token:
+            from .facebook_poster import FacebookPoster
+            poster = FacebookPoster(settings_obj)
+            token_status = poster.check_token_expiry()
+            extra_context['fb_token_status'] = token_status
+        else:
+            extra_context['fb_token_status'] = None
+
         # Check if there's a query param indicating test result
         if request.GET.get('test_sent') == '1':
-            extra_context['test_webhook_result'] = '✅ Test embed sent!'
+            extra_context['test_webhook_result'] = '\u2705 Test embed sent!'
             extra_context['test_webhook_success'] = True
         elif request.GET.get('test_sent') == '0':
-            extra_context['test_webhook_result'] = '❌ Failed to send test embed'
+            extra_context['test_webhook_result'] = '\u274c Failed to send test embed'
             extra_context['test_webhook_success'] = False
         return super().changeform_view(request, object_id, form_url, extra_context)
 
@@ -95,9 +142,19 @@ class GlobalSettingsAdmin(admin.ModelAdmin):
             'fields': ('youtube_api_key', 'youtube_poll_interval'),
             'description': 'Settings for the YouTube Data API integration.'
         }),
-        ('Facebook Settings', {
+        ('Facebook Page Settings', {
             'fields': ('facebook_page_id', 'facebook_access_token', 'facebook_api_version'),
             'description': 'Settings for posting to your Facebook Page.'
+        }),
+        ('Facebook Token Auto-Refresh', {
+            'fields': ('facebook_app_id', 'facebook_app_secret', 'facebook_user_access_token', 'facebook_token_expires_at'),
+            'description': (
+                'Configure App ID, App Secret, and a Long-lived User Access Token to enable automatic page token refresh.\n'
+                '\u2022 App ID & App Secret: from Facebook Developers > App Settings > Basic\n'
+                '\u2022 User Access Token: from Graph API Explorer with permissions: pages_manage_posts, pages_read_engagement, pages_show_list, pages_manage_metadata\n'
+                '\u2022 Page Access Token will be auto-refreshed every time it is about to expire.'
+            ),
+            'classes': ('collapse',),
         }),
         ('Discord Settings', {
             'fields': ('discord_webhook_url', 'discord_username', 'discord_avatar_url'),
@@ -173,8 +230,8 @@ class NotificationLogAdmin(admin.ModelAdmin):
             return '-'
         video_id = url_match.group(1)
         if PostedContent.objects.filter(youtube_id=video_id).exists():
-            return '✅'
-        return '❌'
+            return '\u2705'
+        return '\u274c'
     posted_to_fb.short_description = 'FB Posted'
 
     def post_to_facebook(self, request, queryset):

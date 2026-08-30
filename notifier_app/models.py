@@ -29,12 +29,31 @@ class GlobalSettings(models.Model):
     )
     facebook_access_token = models.TextField(
         blank=True,
-        help_text="Facebook Page Access Token (long-lived recommended)"
+        help_text="Facebook Page Access Token (auto-refreshed if user token is set)"
     )
     facebook_api_version = models.CharField(
         max_length=20,
-        default='v18.0',
+        default='v26.0',
         help_text="Facebook Graph API version to use"
+    )
+    facebook_app_id = models.CharField(
+        max_length=50,
+        blank=True,
+        help_text="Facebook App ID (for token auto-refresh)"
+    )
+    facebook_app_secret = models.CharField(
+        max_length=255,
+        blank=True,
+        help_text="Facebook App Secret (for token auto-refresh)"
+    )
+    facebook_user_access_token = models.TextField(
+        blank=True,
+        help_text="Long-lived User Access Token (for auto-refreshing page token)"
+    )
+    facebook_token_expires_at = models.DateTimeField(
+        null=True,
+        blank=True,
+        help_text="When the current page token expires (auto-updated)"
     )
     discord_webhook_url = models.URLField(
         blank=True,

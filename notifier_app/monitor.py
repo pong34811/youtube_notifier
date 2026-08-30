@@ -39,6 +39,7 @@ class YouTubeMonitor:
         self._trigger_event = threading.Event()
         self._youtube = None
         self._current_key = None
+        self._last_token_check = None  # Track last token check time
 
     def reload_settings(self):
         """
@@ -135,6 +136,77 @@ class YouTubeMonitor:
         """Wake the loop immediately for an immediate check."""
         self._trigger_event.set()
 
+    def _check_and_refresh_facebook_token(self, facebook_poster, discord_logger, settings):
+        """
+        Check Facebook token expiry and refresh if needed.
+        Returns True if token is valid, False if expired and can't refresh.
+        """
+        # Only check once per hour to avoid excessive API calls
+        now = datetime.now(timezone.utc)
+        if self._last_token_check and (now - self._last_token_check).total_seconds() < 3600:
+            return facebook_poster.access_token is not None
+
+        self._last_token_check = now
+
+        try:
+            status = facebook_poster.check_token_expiry()
+
+            if status['is_valid'] and not status['needs_refresh']:
+                logger.debug(f"Facebook token valid, {status['days_remaining']} days remaining")
+                return True
+
+            # Token needs refresh
+            if not facebook_poster.user_access_token:
+                logger.warning("Facebook token expired but no user access token for auto-refresh")
+                if discord_logger:
+                    discord_logger.log_embed(
+                        log_type='error',
+                        status='failed',
+                        title='Facebook Token Expired',
+                        message=(
+                            'The Facebook Page Access Token has expired and cannot be auto-refreshed.\n'
+                            'Please configure a Long-lived User Access Token in Global Settings.'
+                        ),
+                        youtube_channel_name='System',
+                        extra_fields=[{
+                            'name': '\u26a0\ufe0f Action Required',
+                            'value': 'Go to Admin > Global Settings > Facebook Token Auto-Refresh',
+                            'inline': False,
+                        }],
+                    )
+                return False
+
+            # Attempt auto-refresh
+            logger.info("Facebook token expired or about to expire, attempting auto-refresh...")
+            success = facebook_poster.refresh_page_token(settings)
+
+            if success:
+                logger.info("Facebook token refreshed successfully")
+                if discord_logger:
+                    discord_logger.log_embed(
+                        log_type='info',
+                        status='success',
+                        title='Facebook Token Auto-Refreshed',
+                        message='The Facebook Page Access Token was automatically refreshed.',
+                        youtube_channel_name='System',
+                    )
+                return True
+            else:
+                logger.error(f"Facebook token refresh failed: {facebook_poster.last_error}")
+                if discord_logger:
+                    discord_logger.log_embed(
+                        log_type='error',
+                        status='failed',
+                        title='Facebook Token Refresh Failed',
+                        message=f'Failed to auto-refresh the Facebook token:\n{facebook_poster.last_error}',
+                        youtube_channel_name='System',
+                    )
+                return False
+
+        except Exception as e:
+            logger.error(f"Error checking Facebook token: {e}")
+            return facebook_poster.access_token is not None
+
     def _monitor_loop(self):
         """Main monitoring loop."""
         # Lazy import to avoid circular imports
@@ -157,6 +229,9 @@ class YouTubeMonitor:
                 # Initialize clients
                 facebook_poster = FacebookPoster(settings)
                 discord_logger = DiscordLogger(settings)
+
+                # Check and refresh Facebook token if needed
+                self._check_and_refresh_facebook_token(facebook_poster, discord_logger, settings)
 
                 # Check each active channel
                 channels = YouTubeChannel.objects.filter(active=True)
