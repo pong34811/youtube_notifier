@@ -1,0 +1,1038 @@
+[
+{
+  "model": "admin.logentry",
+  "pk": 27,
+  "fields": {
+    "action_time": "2026-08-30T03:43:07.537Z",
+    "user": 3,
+    "content_type": 2022,
+    "object_id": "1",
+    "object_repr": "Global Settings",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Facebook access token\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 28,
+  "fields": {
+    "action_time": "2026-08-30T04:03:28.514Z",
+    "user": 3,
+    "content_type": 2022,
+    "object_id": "1",
+    "object_repr": "Global Settings",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Facebook app id\", \"Facebook app secret\"]}}]"
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 3,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$ed1EtDqyCjTASajt5HBsvH$oOcZ65TdLxMyB5V8znox5LggosojmHo139rNgplybak=",
+    "last_login": "2026-08-30T04:28:27.962Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "admin@example.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-08-29T16:05:38.390Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "notifier_app.globalsettings",
+  "pk": 1,
+  "fields": {
+    "youtube_api_key": "AIzaSyDu88QvWvBAmdLt5zCVum2WAQuhJNawibU",
+    "youtube_poll_interval": 18000,
+    "facebook_page_id": "559266107277550",
+    "facebook_access_token": "EAAPYfLgqhysBSdmzPOa3chG2fEQHHVZCChPHmJ4THVHYS4L5Svi6baYk1G0jvgOsSSsabH0kQ9vnRAsWnLneHFBxDw8ShhYI1S1Yl0ZB45rc0g1ueTuSlYpEQnO5hwCHmdzJQJtLS7BNkZCVtMXYOsBZBuVnexsV8hgcHiO2uC6ZCZBm5nbImnQWWFdVAFvSZA19ZAsOYUqi",
+    "facebook_api_version": "v26.0",
+    "facebook_app_id": "1082455107471147",
+    "facebook_app_secret": "1ba927f8bd635bf969661558a3de254c",
+    "facebook_user_access_token": "EAAPYfLgqhysBSXcdYxlkKauvMr6fGVwKEipeCjCfi0NQJSjMIUN3Go9tor2jEchc5WhhZAAPnEXZCFRTnZCsyfGLwPkIXtEZA0gpvBdcGj3FGmbePsbwmXe2BCdQG9Xc2gSBy6DYpygnEKIt5u8TbZBJIgAaIXfzeykO5SdncrnC9x8ZBwQE2FIocGdNoxOObM9C8o",
+    "facebook_token_expires_at": "2026-10-29T05:06:17.328Z",
+    "discord_webhook_url": "https://discord.com/api/webhooks/1542420828430409799/klvs3EngRyUK5hWdwiWDDsLvHKINxISFPVgqy4I_9qA3ss5g3CFmToeQs9HXdYwWdFze",
+    "discord_username": "Facebook Post Notifier",
+    "discord_avatar_url": "",
+    "monitoring_enabled": true
+  }
+},
+{
+  "model": "notifier_app.youtubechannel",
+  "pk": 4,
+  "fields": {
+    "name": "Aomi-mama",
+    "channel_id": "UCRT33iJwDqTPcslrl8vY8kA",
+    "active": true,
+    "last_check_time": "2026-08-30T05:06:14.025Z",
+    "created_at": "2026-08-29T16:05:38.764Z"
+  }
+},
+{
+  "model": "notifier_app.youtubechannel",
+  "pk": 5,
+  "fields": {
+    "name": "Laffey Nilvalen",
+    "channel_id": "UCzgdmnbc9hpDd699sLvTAlQ",
+    "active": true,
+    "last_check_time": "2026-08-30T05:06:26.364Z",
+    "created_at": "2026-08-29T16:05:38.769Z"
+  }
+},
+{
+  "model": "notifier_app.youtubechannel",
+  "pk": 6,
+  "fields": {
+    "name": "Hoshi_1489",
+    "channel_id": "UCLsSGTcqAZSG0V8zuz_TKgg",
+    "active": true,
+    "last_check_time": "2026-08-30T05:06:20.657Z",
+    "created_at": "2026-08-29T16:05:38.774Z"
+  }
+},
+{
+  "model": "notifier_app.postpreset",
+  "pk": 2,
+  "fields": {
+    "name": "Video Notification",
+    "event_type": "video",
+    "template": "\n\n{title}\n\n{url}\n\nChannel: {channel}",
+    "is_active": true,
+    "created_at": "2026-08-29T16:05:38.780Z",
+    "updated_at": "2026-08-29T16:05:38.780Z"
+  }
+},
+{
+  "model": "notifier_app.notificationlog",
+  "pk": 31,
+  "fields": {
+    "log_type": "video",
+    "status": "failed",
+    "title": "【LIVE】The Evil Within 2",
+    "message": "\n\n【LIVE】The Evil Within 2\n\nhttps://www.youtube.com/watch?v=FKsA_hFkSyI\n\nChannel: Aomi-mama【DL】",
+    "youtube_channel": 4,
+    "created_at": "2026-08-29T16:05:38.786Z",
+    "discord_sent": true
+  }
+},
+{
+  "model": "notifier_app.notificationlog",
+  "pk": 32,
+  "fields": {
+    "log_type": "live",
+    "status": "skipped",
+    "title": "【LIVE】The Evil Within 2",
+    "message": "No active live stream preset configured.",
+    "youtube_channel": 4,
+    "created_at": "2026-08-29T16:05:38.792Z",
+    "discord_sent": true
+  }
+},
+{
+  "model": "notifier_app.notificationlog",
+  "pk": 33,
+  "fields": {
+    "log_type": "video",
+    "status": "failed",
+    "title": "กะมาแค่ชั่วโมงเดียวแต่ลากไปสาม!",
+    "message": "\n\nกะมาแค่ชั่วโมงเดียวแต่ลากไปสาม!\n\nhttps://www.youtube.com/watch?v=vClYDzeYCcY\n\nChannel: Hoshi_1489【DL】",
+    "youtube_channel": 6,
+    "created_at": "2026-08-29T16:05:38.797Z",
+    "discord_sent": true
+  }
+},
+{
+  "model": "notifier_app.notificationlog",
+  "pk": 34,
+  "fields": {
+    "log_type": "video",
+    "status": "failed",
+    "title": "กะมาแค่ชั่วโมงเดียวแต่ลากไปสาม!",
+    "message": "\n\nกะมาแค่ชั่วโมงเดียวแต่ลากไปสาม!\n\nhttps://www.youtube.com/watch?v=vClYDzeYCcY\n\nChannel: Hoshi_1489【DL】",
+    "youtube_channel": 6,
+    "created_at": "2026-08-29T16:05:38.803Z",
+    "discord_sent": true
+  }
+},
+{
+  "model": "notifier_app.notificationlog",
+  "pk": 35,
+  "fields": {
+    "log_type": "video",
+    "status": "success",
+    "title": "กะมาแค่ชั่วโมงเดียวแต่ลากไปสาม!",
+    "message": "\n\nกะมาแค่ชั่วโมงเดียวแต่ลากไปสาม!\n\nhttps://www.youtube.com/watch?v=vClYDzeYCcY\n\nChannel: Hoshi_1489【DL】",
+    "youtube_channel": 6,
+    "created_at": "2026-08-29T16:08:35.927Z",
+    "discord_sent": true
+  }
+},
+{
+  "model": "notifier_app.notificationlog",
+  "pk": 36,
+  "fields": {
+    "log_type": "video",
+    "status": "failed",
+    "title": "【LIVE】Peak | 26/08/2026 เวลา 19.30",
+    "message": "\n\n【LIVE】Peak | 26/08/2026 เวลา 19.30\n\nhttps://www.youtube.com/watch?v=AZvlSZSPbno\n\nChannel: Hoshi_1489【DL】",
+    "youtube_channel": 6,
+    "created_at": "2026-08-30T03:37:00.498Z",
+    "discord_sent": true
+  }
+},
+{
+  "model": "notifier_app.notificationlog",
+  "pk": 37,
+  "fields": {
+    "log_type": "video",
+    "status": "failed",
+    "title": "【LIVE】Backrooms  | 05/09/2026 เวลา 20.00",
+    "message": "\n\n【LIVE】Backrooms  | 05/09/2026 เวลา 20.00\n\nhttps://www.youtube.com/watch?v=Vn4T1-s4htE\n\nChannel: Hoshi_1489【DL】",
+    "youtube_channel": 6,
+    "created_at": "2026-08-30T03:37:02.040Z",
+    "discord_sent": true
+  }
+},
+{
+  "model": "notifier_app.notificationlog",
+  "pk": 38,
+  "fields": {
+    "log_type": "video",
+    "status": "failed",
+    "title": "【LIVE】Terraria Skyblock -11- | 31/08/2026 | ‪@KATY_404‬ ‪@morkeang‬ | #laffeynilvalen",
+    "message": "\n\n【LIVE】Terraria Skyblock -11- | 31/08/2026 | ‪@KATY_404‬ ‪@morkeang‬ | #laffeynilvalen\n\nhttps://www.youtube.com/watch?v=sXqvxiGDxWI\n\nChannel: Laffey Nilvalen【DL】",
+    "youtube_channel": 5,
+    "created_at": "2026-08-30T03:37:09.367Z",
+    "discord_sent": true
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 271,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-29T16:05:38.809Z",
+    "status": "success",
+    "videos_found": 1,
+    "live_streams_found": 1,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 272,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-29T16:05:38.815Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 1,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 273,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-29T16:05:38.820Z",
+    "status": "success",
+    "videos_found": 1,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 274,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-29T16:05:38.826Z",
+    "status": "success",
+    "videos_found": 1,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 275,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-29T16:05:38.833Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 276,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-29T16:05:38.839Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 277,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-29T16:05:38.845Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 1,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 278,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-29T16:05:38.851Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 279,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-29T16:05:38.857Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 280,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-29T16:05:38.863Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 1,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 281,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-29T16:05:38.869Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 1,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 282,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-29T16:05:38.875Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 283,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-29T16:05:38.881Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 284,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-29T16:05:38.888Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 285,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-29T16:05:38.895Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 286,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-29T16:05:38.900Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 1,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 287,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-29T16:05:38.906Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 288,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-29T16:05:38.912Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 289,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-29T16:05:38.917Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 1,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 290,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-29T16:05:38.923Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 1,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 291,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-29T16:05:38.929Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 292,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-29T16:05:38.935Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 293,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-29T16:05:38.941Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 294,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-29T16:05:38.947Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 295,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-29T16:05:38.952Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 1,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 296,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-29T16:05:38.958Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 297,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-29T16:05:38.964Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 307,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-29T16:08:25.274Z",
+    "status": "success",
+    "videos_found": 1,
+    "live_streams_found": 1,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 308,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-29T16:08:36.839Z",
+    "status": "success",
+    "videos_found": 1,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 309,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-29T16:08:43.040Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 310,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-29T16:14:01.409Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 1,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 311,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-29T16:14:07.062Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 312,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-29T16:14:12.788Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 313,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-30T03:36:53.911Z",
+    "status": "success",
+    "videos_found": 1,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 314,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-30T03:37:02.823Z",
+    "status": "success",
+    "videos_found": 2,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 315,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-30T03:37:10.096Z",
+    "status": "success",
+    "videos_found": 1,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 316,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-30T03:40:14.735Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 317,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-30T03:40:21.410Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 318,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-30T03:40:27.122Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 319,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-30T03:51:42.499Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 320,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-30T03:51:48.165Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 321,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-30T03:52:00.119Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 322,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-30T03:54:05.902Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 323,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-30T03:54:11.528Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 324,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-30T03:54:17.162Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 325,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-30T04:38:23.534Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 326,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-30T04:38:29.208Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 327,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-30T04:38:34.843Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 328,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-30T04:38:50.168Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 329,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-30T04:38:55.802Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 330,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-30T04:39:01.390Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 331,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-30T04:39:25.403Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 332,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-30T04:39:31.040Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 333,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-30T04:39:36.713Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 334,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-30T05:05:38.240Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 335,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-30T05:05:44.022Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 336,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-30T05:05:50.618Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 337,
+  "fields": {
+    "youtube_channel": 4,
+    "check_time": "2026-08-30T05:06:14.267Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 338,
+  "fields": {
+    "youtube_channel": 6,
+    "check_time": "2026-08-30T05:06:20.947Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.channelchecklog",
+  "pk": 339,
+  "fields": {
+    "youtube_channel": 5,
+    "check_time": "2026-08-30T05:06:26.591Z",
+    "status": "success",
+    "videos_found": 0,
+    "live_streams_found": 0,
+    "error_message": ""
+  }
+},
+{
+  "model": "notifier_app.postedcontent",
+  "pk": 3,
+  "fields": {
+    "content_type": "video",
+    "youtube_id": "FKsA_hFkSyI",
+    "title": "【LIVE】The Evil Within 2",
+    "url": "https://www.youtube.com/watch?v=FKsA_hFkSyI",
+    "channel": 4,
+    "facebook_post_id": "559266107277550_122204866880800527",
+    "posted_at": "2026-08-29T16:05:38.970Z"
+  }
+},
+{
+  "model": "notifier_app.postedcontent",
+  "pk": 4,
+  "fields": {
+    "content_type": "video",
+    "youtube_id": "vClYDzeYCcY",
+    "title": "กะมาแค่ชั่วโมงเดียวแต่ลากไปสาม!",
+    "url": "https://www.youtube.com/watch?v=vClYDzeYCcY",
+    "channel": 6,
+    "facebook_post_id": "559266107277550_122204868536800527",
+    "posted_at": "2026-08-29T16:08:35.844Z"
+  }
+},
+{
+  "model": "notifier_app.postedcontent",
+  "pk": 5,
+  "fields": {
+    "content_type": "video",
+    "youtube_id": "sXqvxiGDxWI",
+    "title": "【LIVE】Terraria Skyblock -11- | 31/08/2026 | ‪@KATY_404‬ ‪@morkeang‬ | #laffeynilvalen",
+    "url": "https://www.youtube.com/watch?v=sXqvxiGDxWI",
+    "channel": 5,
+    "facebook_post_id": "559266107277550_122204924666800527",
+    "posted_at": "2026-08-30T03:43:48.728Z"
+  }
+},
+{
+  "model": "notifier_app.postedcontent",
+  "pk": 6,
+  "fields": {
+    "content_type": "video",
+    "youtube_id": "Vn4T1-s4htE",
+    "title": "【LIVE】Backrooms  | 05/09/2026 เวลา 20.00",
+    "url": "https://www.youtube.com/watch?v=Vn4T1-s4htE",
+    "channel": 6,
+    "facebook_post_id": "559266107277550_122204924720800527",
+    "posted_at": "2026-08-30T03:43:53.689Z"
+  }
+},
+{
+  "model": "notifier_app.postedcontent",
+  "pk": 7,
+  "fields": {
+    "content_type": "video",
+    "youtube_id": "AZvlSZSPbno",
+    "title": "【LIVE】Peak | 26/08/2026 เวลา 19.30",
+    "url": "https://www.youtube.com/watch?v=AZvlSZSPbno",
+    "channel": 6,
+    "facebook_post_id": "559266107277550_122204924768800527",
+    "posted_at": "2026-08-30T03:43:57.503Z"
+  }
+},
+{
+  "model": "youtube_api.youtubeapikey",
+  "pk": 8,
+  "fields": {
+    "key": "AIzaSyBAY_Z8Oeksd8HY9V3gNJPrLQ39wza_MTc",
+    "name": "AIzaSyBAY_Z8Oeksd8HY9V3gNJPrLQ39wza_MTc",
+    "daily_quota": 10000,
+    "quota_used_today": 0,
+    "is_use": true,
+    "last_used_at": null,
+    "created_at": "2026-08-29T16:05:38.976Z"
+  }
+},
+{
+  "model": "youtube_api.youtubeapikey",
+  "pk": 9,
+  "fields": {
+    "key": "AIzaSyDs6X_es0XIsxvD8hRl-WKXVbOyERc9XuI",
+    "name": "AIzaSyDs6X_es0XIsxvD8hRl-WKXVbOyERc9XuI",
+    "daily_quota": 10000,
+    "quota_used_today": 0,
+    "is_use": false,
+    "last_used_at": null,
+    "created_at": "2026-08-29T16:05:38.982Z"
+  }
+},
+{
+  "model": "youtube_api.youtubeapikey",
+  "pk": 10,
+  "fields": {
+    "key": "AIzaSyCxc3tHMJAkrJJ1KL9beLdYPK3EdG5JMO0",
+    "name": "AIzaSyCxc3tHMJAkrJJ1KL9beLdYPK3EdG5JMO0",
+    "daily_quota": 10000,
+    "quota_used_today": 0,
+    "is_use": false,
+    "last_used_at": null,
+    "created_at": "2026-08-29T16:05:38.987Z"
+  }
+}
+]

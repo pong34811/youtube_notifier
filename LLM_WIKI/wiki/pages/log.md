@@ -59,7 +59,18 @@ tags: [log, activity]
 - **Verification**: 31 tests passed, database preserved after tests
 - **Pages created**: [[pytest-database-issue]]
 
-## [2026-08-29] operation | Delete and Reload Data
+## [2026-08-30] feature | Facebook Token Auto-Refresh Fixed
+- **Problem:** Page Token expired, auto-refresh failed with "#100 accounts field not found"
+- **Root cause:** Facebook Graph API v26.0 removed `/me/accounts` endpoint without `pages_show_list` permission
+- **Fix:** Changed to use `/v26.0/{page_id}?fields=access_token` endpoint directly
+- **Files modified:** facebook_poster.py, admin.py, globalsettings_change_form.html
+- **New command:** `python manage.py setup_facebook_refresh --user-token <TOKEN>`
+- **Result:** Auto-refresh working, token valid until 29 Oct 2026
+
+## [2026-08-30] database | DumpData Backup
+- **Command:** `python manage.py dumpdata --exclude auth.permission --exclude contenttypes --exclude sessions`
+- **Output:** notifier_app/fixtures/backup_20260830.json (25 KB)
+- **Records:** 1 GlobalSettings, 3 YouTubeChannels, 1 PostPreset, 8 NotificationLogs, 5 PostedContents, 60 ChannelCheckLogs, 3 YouTubeAPIKeys
 - **What happened**: Deleted all data and reloaded from fixture
 - **Method**: ORM script (not loaddata)
 - **Result**: 3 channels, 1 GlobalSettings, 1 preset
