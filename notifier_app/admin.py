@@ -184,7 +184,7 @@ class YouTubeChannelAdmin(admin.ModelAdmin):
     list_filter = ('active', 'created_at')
     search_fields = ('name', 'channel_id')
     list_editable = ('active',)
-    actions = ['enable_channels', 'disable_channels']
+    actions = ['enable_channels', 'disable_channels', 'delete_selected']
 
     def enable_channels(self, request, queryset):
         updated = queryset.update(active=True)
@@ -324,9 +324,6 @@ class ChannelCheckLogAdmin(admin.ModelAdmin):
     actions = ['post_to_facebook']
 
     def has_add_permission(self, request):
-        return False
-
-    def has_delete_permission(self, request, obj=None):
         return False
 
     def post_to_facebook(self, request, queryset):
